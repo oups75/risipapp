@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/cmake_install.cmake",
+		"/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/cmake_install.cmake",
+		"/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/cmake_install.cmake",
+		"/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/app/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

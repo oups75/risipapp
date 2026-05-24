@@ -1,0 +1,25 @@
+{
+	"BUILD_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/risipsdk_autogen",
+	"CMAKE_BINARY_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/src/risipsdk",
+	"CMAKE_SOURCE_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Unix Makefiles",
+	"INCLUDE_DIR" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/risipsdk_autogen/include",
+	"INPUTS" : 
+	[
+		"/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/configs/countries"
+	],
+	"LOCK_FILE" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/CMakeFiles/risipsdk_autogen.dir/AutoRcc_risipconfigs_3BVJTIX7VD_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "risipconfigs" ],
+	"OUTPUT_CHECKSUM" : "3BVJTIX7VD",
+	"OUTPUT_NAME" : "qrc_risipconfigs.cpp",
+	"RCC_EXECUTABLE" : "/run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/libexec/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/CMakeFiles/risipsdk_autogen.dir/AutoRcc_risipconfigs_3BVJTIX7VD_Used.txt",
+	"SOURCE" : "/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/risipconfigs.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}
