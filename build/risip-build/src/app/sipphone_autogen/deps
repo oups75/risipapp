@@ -1,5 +1,0 @@
-sipphone_autogen/timestamp: \
-	/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/src/app/CMakeLists.txt \
-	/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/src/app/main.cpp \
-	/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/app/.qt/qml_imports/sipphone_conf.cmake \
-	/usr/bin/cmake

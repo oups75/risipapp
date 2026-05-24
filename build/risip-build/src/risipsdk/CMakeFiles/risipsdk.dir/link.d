@@ -37,21 +37,21 @@ librisipsdk.so: \
   CMakeFiles/risipsdk.dir/models/risipaccountlistmodel.cpp.o \
   CMakeFiles/risipsdk.dir/risipsdk_autogen/3BVJTIX7VD/qrc_risipconfigs.cpp.o \
   /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6QuickControls2.so.6.11.1 \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpj.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjlib-util.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-codec.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-audiodev.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-videodev.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjnath.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip-ua.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip-simple.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsua.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsua2.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libresample.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libspeex.so \
-  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libsrtp.so \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpj-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjlib-util-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-codec-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-audiodev-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-videodev-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjnath-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-ua-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-simple-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsua-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsua2-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libresample-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libspeex-x86_64-unknown-linux-gnu.a \
+  /run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libsrtp-x86_64-unknown-linux-gnu.a \
   /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6Quick.so.6.11.1 \
   /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6OpenGL.so.6.11.1 \
   /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6Gui.so.6.11.1 \
@@ -161,35 +161,35 @@ CMakeFiles/risipsdk.dir/risipsdk_autogen/3BVJTIX7VD/qrc_risipconfigs.cpp.o:
 
 /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6QuickControls2.so.6.11.1:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpj.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpj-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjlib-util.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjlib-util-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-codec.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-codec-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-audiodev.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-audiodev-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjmedia-videodev.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjmedia-videodev-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjnath.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjnath-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip-ua.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-ua-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsip-simple.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsip-simple-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsua.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsua-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libpjsua2.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libpjsua2-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libresample.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libresample-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libspeex.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libspeex-x86_64-unknown-linux-gnu.a:
 
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/dylibs/libsrtp.so:
+/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/platforms/linux/pjsip/staticlibs/libsrtp-x86_64-unknown-linux-gnu.a:
 
 /run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/lib/libQt6Quick.so.6.11.1:
 
