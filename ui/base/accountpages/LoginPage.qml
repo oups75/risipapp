@@ -60,7 +60,7 @@ LoginPageForm {
 
     Connections {
         target: sipAccountsPageLoader.item
-        onCancelClicked: {
+        function onCancelClicked() {
             stackView.pop()
             sipAccountsPageLoader.active = false
         }

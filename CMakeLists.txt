@@ -7,6 +7,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Gui Core Qml Quick QuickControls2)
+find_package(Qt6 COMPONENTS Core5Compat)  # optional; needed for Qt5Compat.GraphicalEffects QML module
 
 if(ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
@@ -29,6 +30,7 @@ target_link_libraries(RisipApp PRIVATE
     Qt6::Quick
     Qt6::QuickControls2
     risipsdk
+    $<TARGET_NAME_IF_EXISTS:Qt6::Core5Compat>
 )
 
 if(ANDROID)

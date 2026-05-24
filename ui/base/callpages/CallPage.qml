@@ -48,14 +48,14 @@ CallPageForm {
     Connections {
         target: RisipCallManager
 
-        onIncomingCall: {
+        function onIncomingCall(call) {
             callPage.activeCall = call;
             callPage.state = "incoming";
             callStatusChangeHandler(callPage.activeCall.status)
             callPage.usernameLabel.text = callPage.activeCall.buddy.contact
         }
 
-        onOutgoingCall: {
+        function onOutgoingCall(call) {
             callPage.activeCall = call;
             callPage.state = "outgoing"
             callStatusChangeHandler(callPage.activeCall.status);
@@ -66,12 +66,12 @@ CallPageForm {
     Connections {
         target: activeCall
 
-        onErrorCodeChanged: {
+        function onErrorCodeChanged(code) {
             console.log("CALL ERROR NOW : " + code);
             statusLabel.text = "...";
             callPage.visible = false;
         }
-        onStatusChanged: { callStatusChangeHandler(activeCall.status) }
+        function onStatusChanged() { callStatusChangeHandler(activeCall.status) }
     }
 
     function callStatusChangeHandler(status) {

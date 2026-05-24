@@ -154,23 +154,22 @@ Page {
 
     Connections {
         target: profileSettingsPageLoader.item
-        onBackClicked: { stackView.pop(); profileSettingsPageLoader.active = false; }
-
+        function onBackClicked() { stackView.pop(); profileSettingsPageLoader.active = false; }
     }
 
     Connections {
         target: balanceSettingsPageLoader.item
-        onBackClicked: { stackView.pop(); balanceSettingsPageLoader.active = false; }
+        function onBackClicked() { stackView.pop(); balanceSettingsPageLoader.active = false; }
     }
 
     Connections {
         target: languageSettingsPageLoader.item
-        onBackClicked: { stackView.pop(); languageSettingsPageLoader.active = false; }
+        function onBackClicked() { stackView.pop(); languageSettingsPageLoader.active = false; }
     }
 
     Connections {
         target: countryRatesPageLoader.item
-        onBackClicked: { stackView.pop(); countryRatesPageLoader.active = false; }
+        function onBackClicked() { stackView.pop(); countryRatesPageLoader.active = false; }
     }
 
     //menu model - just simple menu text items

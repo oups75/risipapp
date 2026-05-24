@@ -25,12 +25,12 @@ SipAccountsPageForm {
     Connections {
         target: addSipAccountPageLoader.item
 
-        onCancelClicked: {
+        function onCancelClicked() {
             stackView.pop()
             addSipAccountPageLoader.active = false
         }
 
-        onSipAccountAdded: {
+        function onSipAccountAdded() {
             stackView.pop()
             addSipAccountPageLoader.active = false
         }

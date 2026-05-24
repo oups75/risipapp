@@ -73,7 +73,7 @@ Item {
     //handle splaschreen signals - when it times out what comes first!
     Connections {
         target: splashScreenLoader.item
-        onTimeout: {
+        function onTimeout() {
             mainWindowLoader.item.visible = true
             splashScreenLoader.active = false
         }
@@ -83,7 +83,7 @@ Item {
     Connections {
         target: sipEndpoint
 
-        onStatusChanged: {
+        function onStatusChanged(status) {
             if (sipEndpoint.status === RisipEndpoint.Started)
                 console.log("RISIP Engine started!")
         }

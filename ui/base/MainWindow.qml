@@ -77,7 +77,7 @@ ApplicationWindow {
     //the Home page.
     Connections {
         target: welcomeScreenLoader.item
-        onEnterClicked: {
+        function onEnterClicked() {
             if (!firstRun) {
                 if (sipAccount.status === RisipAccount.SignedIn) {
                     loginPageLoader.active = false
@@ -101,7 +101,7 @@ ApplicationWindow {
         target: sipAccount
 
         //handle signed in/out and errors
-        onStatusChanged: {
+        function onStatusChanged(status) {
             if (sipAccount.status === RisipAccount.SignedIn) {
                 loginPageLoader.active = false
                 mainPageLoader.item.visible = true
@@ -111,7 +111,7 @@ ApplicationWindow {
             }
         }
 
-        onIncomingMessage: {
+        function onIncomingMessage(message) {
             var msg = message
             console.log("INSTANT MESSAGE INCOMING: " + msg.messageBody)
         }
