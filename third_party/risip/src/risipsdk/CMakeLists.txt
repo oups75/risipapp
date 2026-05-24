@@ -39,28 +39,49 @@ if(IOS)
     set_source_files_properties(ios/risipioscontactaccessmanager.mm PROPERTIES LANGUAGE OBJCXX)
 endif()
 
-add_library(risipsdk_obj OBJECT ${RISIPSDK_SOURCES})
-set_target_properties(risipsdk_obj PROPERTIES AUTOMOC ON)
+set(RISIPSDK_HEADERS
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risip.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipaccount.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipaccountconfiguration.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipbuddy.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipcall.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipcallmanager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipcontactmanager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipendpoint.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipglobals.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipmedia.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipmessage.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipphonecontact.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipphonenumber.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipratemanager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/apploader/risipapplicationsettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/apploader/risipuiloader.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipabstractbuddymodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipaccountlistmodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipcallhistorymodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipmodels.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipphonecontactsmodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipphonenumbersmodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipcountryratesmodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/filter.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/qqmlsortfilterproxymodel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/sorter.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/stopwatch.h
+)
 
-# Add all headers to the target so AUTOMOC can find them
-# Mark them as HEADER_FILE_ONLY so they don't get compiled as source
-file(GLOB_RECURSE RISIPSDK_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/headers/*.h")
-foreach(header_file ${RISIPSDK_HEADERS})
-    list(APPEND RISIPSDK_SOURCES_WITH_HEADERS ${header_file})
-endforeach()
-set_source_files_properties(${RISIPSDK_HEADERS} PROPERTIES HEADER_FILE_ONLY TRUE)
-target_sources(risipsdk_obj PRIVATE ${RISIPSDK_HEADERS})
+qt_add_library(risipsdk SHARED ${RISIPSDK_SOURCES} ${RISIPSDK_HEADERS})
+set_target_properties(risipsdk PROPERTIES AUTOMOC ON)
 
-target_sources(risipsdk_obj PRIVATE
+target_sources(risipsdk PRIVATE
     # ${RISIP_SOURCE_DIR}/flagicons.qrc # MISSING: flag images not in repo (optional for prototype)
     ${RISIP_SOURCE_DIR}/risipconfigs.qrc
 )
 
-target_compile_definitions(risipsdk_obj PRIVATE
+target_compile_definitions(risipsdk PRIVATE
     RISIP_SDK PJ_IS_LITTLE_ENDIAN=1 PJ_IS_BIG_ENDIAN=0 PJ_AUTOCONF QT_DEPRECATED_WARNINGS
 )
 
-target_include_directories(risipsdk_obj
+target_include_directories(risipsdk
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/headers>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/headers/models>
@@ -71,7 +92,7 @@ target_include_directories(risipsdk_obj
         ${CMAKE_CURRENT_SOURCE_DIR}/pjsipwrapper
 )
 
-target_link_libraries(risipsdk_obj
+target_link_libraries(risipsdk
     PUBLIC
         Qt6::Gui Qt6::Core Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
         ${RISIP_PJSIP_LIBRARIES}
@@ -80,9 +101,9 @@ target_link_libraries(risipsdk_obj
 
 enable_testing()
 qt_add_executable(test_tts_provider test_tts_provider.cpp)
-target_link_libraries(test_tts_provider PRIVATE Qt6::Test risipsdk_obj)
+target_link_libraries(test_tts_provider PRIVATE Qt6::Test risipsdk)
 add_test(NAME TtsProvider COMMAND test_tts_provider)
 
 qt_add_executable(test_stt_provider test_stt_provider.cpp)
-target_link_libraries(test_stt_provider PRIVATE Qt6::Test risipsdk_obj)
+target_link_libraries(test_stt_provider PRIVATE Qt6::Test risipsdk)
 add_test(NAME SttProvider COMMAND test_stt_provider)

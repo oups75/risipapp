@@ -1,9 +1,0 @@
--rootPath
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/src/risipsdk
--cmake-output
--output-file
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk/.qt/qml_imports/test_tts_provider_conf.cmake
--importPath
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/risipsdk
--importPath
-/run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/qml

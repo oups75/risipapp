@@ -7,7 +7,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Gui Core Qml Quick QuickControls2)
-find_package(ALSA REQUIRED)
 
 if(ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
@@ -15,30 +14,6 @@ endif()
 
 # Include risip SDK from third_party directory
 add_subdirectory(third_party/risip ${CMAKE_BINARY_DIR}/risip-build)
-
-# Set up PJSIP libraries (matching risipsdk_obj's configuration)
-set(PJSIP_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/risip/platforms/linux/pjsip/staticlibs)
-set(PJSIP_LIBS
-    ${PJSIP_LIB_DIR}/libpjsua2-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjsua-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjsip-simple-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjsip-ua-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjsip-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjnath-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjmedia-videodev-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjmedia-audiodev-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjmedia-codec-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjmedia-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpjlib-util-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libpj-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libresample-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libspeex-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libsrtp-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libg7221codec-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libilbccodec-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libgsmcodec-x86_64-unknown-linux-gnu.a
-    ${PJSIP_LIB_DIR}/libyuv-x86_64-unknown-linux-gnu.a
-)
 
 # Application executable
 add_executable(RisipApp
@@ -53,10 +28,7 @@ target_link_libraries(RisipApp PRIVATE
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
-    Qt6::Network
-    risipsdk_obj
-    ${PJSIP_LIBS}
-    ALSA::ALSA
+    risipsdk
 )
 
 if(ANDROID)

@@ -1,9 +1,0 @@
--rootPath
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risip/src/app
--cmake-output
--output-file
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/app/.qt/qml_imports/sipphone_conf.cmake
--importPath
-/run/media/soloway/workspace/Devel/Projects/soloway/tools/communication/voip/risipapp/build/risip-build/src/app
--importPath
-/run/media/soloway/workspace/Devel/Tools/Qt/6.11.1/gcc_64/qml
