@@ -167,5 +167,30 @@ void RisipPhoneContact::removePhoneNumber(RisipPhoneNumber *number)
     }
 }
 
+void RisipPhoneContact::append_phoneNumber(QQmlListProperty<RisipPhoneNumber>* list, RisipPhoneNumber* number)
+{
+    if (!number) return;
+    RisipPhoneContact* that = static_cast<RisipPhoneContact*>(list->object);
+    that->m_data->phoneNumbers.insert(number->fullNumber(), number);
+}
+
+qsizetype RisipPhoneContact::count_phoneNumber(QQmlListProperty<RisipPhoneNumber>* list)
+{
+    QHash<QString, RisipPhoneNumber*>* numbers = static_cast<QHash<QString, RisipPhoneNumber*>*>(list->data);
+    return numbers->count();
+}
+
+RisipPhoneNumber* RisipPhoneContact::at_phoneNumber(QQmlListProperty<RisipPhoneNumber>* list, qsizetype index)
+{
+    QHash<QString, RisipPhoneNumber*>* numbers = static_cast<QHash<QString, RisipPhoneNumber*>*>(list->data);
+    return numbers->value(numbers->keys().at(index));
+}
+
+void RisipPhoneContact::clear_phoneNumbers(QQmlListProperty<RisipPhoneNumber>* list)
+{
+    RisipPhoneContact* that = static_cast<RisipPhoneContact*>(list->object);
+    that->m_data->phoneNumbers.clear();
+}
+
 } //end of risip namespace
 

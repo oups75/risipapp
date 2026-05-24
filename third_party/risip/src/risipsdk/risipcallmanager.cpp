@@ -293,4 +293,29 @@ void RisipCallManager::accountIncomingCall()
     setActiveCall(call);
 }
 
+void RisipCallManager::append_callHistoryModel(QQmlListProperty<QAbstractItemModel>* list, QAbstractItemModel* model)
+{
+    if (!model) return;
+    RisipCallManager* that = static_cast<RisipCallManager*>(list->object);
+    that->m_data->m_callHistoryModels.insert("", model);
+}
+
+qsizetype RisipCallManager::count_callHistoryModel(QQmlListProperty<QAbstractItemModel>* list)
+{
+    QHash<QString, QAbstractItemModel*>* models = static_cast<QHash<QString, QAbstractItemModel*>*>(list->data);
+    return models->count();
+}
+
+QAbstractItemModel* RisipCallManager::at_callHistoryModel(QQmlListProperty<QAbstractItemModel>* list, qsizetype index)
+{
+    QHash<QString, QAbstractItemModel*>* models = static_cast<QHash<QString, QAbstractItemModel*>*>(list->data);
+    return models->value(models->keys().at(index));
+}
+
+void RisipCallManager::clear_callHistoryModels(QQmlListProperty<QAbstractItemModel>* list)
+{
+    RisipCallManager* that = static_cast<RisipCallManager*>(list->object);
+    that->m_data->m_callHistoryModels.clear();
+}
+
 } //end of risip namespace

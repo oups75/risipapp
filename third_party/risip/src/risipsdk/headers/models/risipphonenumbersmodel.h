@@ -23,9 +23,8 @@
 #include "risipsdkglobal.h"
 #include <QAbstractListModel>
 
+#include "../risipphonecontact.h"
 namespace risip {
-
-class RisipPhoneContact;
 
 class RISIP_VOIPSDK_EXPORT RisipPhoneNumbersModel : public QAbstractListModel
 {
