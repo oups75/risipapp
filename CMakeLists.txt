@@ -12,8 +12,8 @@ if(ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
 endif()
 
-# Include risip SDK from parent directory
-add_subdirectory(../risip ${CMAKE_BINARY_DIR}/risip-build)
+# Include risip SDK from third_party directory
+add_subdirectory(third_party/risip ${CMAKE_BINARY_DIR}/risip-build)
 
 # Application executable
 add_executable(RisipApp
