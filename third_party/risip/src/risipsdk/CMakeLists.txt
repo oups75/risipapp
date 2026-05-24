@@ -107,3 +107,15 @@ add_test(NAME TtsProvider COMMAND test_tts_provider)
 qt_add_executable(test_stt_provider test_stt_provider.cpp)
 target_link_libraries(test_stt_provider PRIVATE Qt6::Test risipsdk)
 add_test(NAME SttProvider COMMAND test_stt_provider)
+
+# SIP integration tests — require env vars SIP_USER / SIP_PASS
+# Run sequentially (PJSIP singleton): ctest -j1 --timeout 60
+qt_add_executable(test_sip_connection test_sip_connection.cpp)
+target_link_libraries(test_sip_connection PRIVATE Qt6::Test risipsdk)
+add_test(NAME SipConnection COMMAND test_sip_connection)
+set_tests_properties(SipConnection PROPERTIES TIMEOUT 30)
+
+qt_add_executable(test_sip_call test_sip_call.cpp)
+target_link_libraries(test_sip_call PRIVATE Qt6::Test risipsdk)
+add_test(NAME SipCall COMMAND test_sip_call)
+set_tests_properties(SipCall PROPERTIES TIMEOUT 60)
