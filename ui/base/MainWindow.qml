@@ -21,99 +21,69 @@ import QtQuick.Window 2.2
 import QtQuick.Controls 2.0
 import QtQuick.Controls.Material 2.0
 
+import "accountpages"
+
 import Risip 1.0
 
 ApplicationWindow {
     id: root
     width: 720
     height: 1280
-    visibility: Window.AutomaticVisibility
     visible: true
 
     property string uiBasePath: "qrc:/ui/base/"
     property bool firstRun: Risip.firstRun
     property RisipAccount sipAccount: Risip.defaultAccount
 
+    // ─── Navigation stack ────────────────────────────────────────────────
+    StackView {
+        id: appStackView
+        anchors.fill: parent
+    }
+
+    // Page components — instantiated on demand by the StackView
+    Component { id: welcomeComp; WelcomeScreen {} }
+    Component { id: loginComp;   LoginPage     {} }
+    Component { id: mainComp;    MainPage      {} }
+
+    // Push the correct first screen after the window is constructed
     Component.onCompleted: {
-        if (firstRun) {
-            welcomeScreenLoader.active = true
-        } else {
-            if (sipAccount.status === RisipAccount.SignedIn) {
-                loginPageLoader.active = false
-                mainPageLoader.visible = true
-            } else {
-                loginPageLoader.active = true
-                mainPageLoader.visible = false
-            }
-        }
+        if (firstRun)
+            appStackView.push(welcomeComp)
+        else if (sipAccount.status === RisipAccount.SignedIn)
+            appStackView.push(mainComp)
+        else
+            appStackView.push(loginComp)
     }
 
-    Loader {
-        id: mainPageLoader
-        source: uiBasePath + "MainPage.qml"
-        active: true
-        anchors.fill: parent
-    }
-
-    //welcome screen is unloaded once is first used.
-    // active only on first run.
-    Loader {
-        id: welcomeScreenLoader
-        source: uiBasePath + "WelcomeScreen.qml"
-        active: false
-        anchors.fill: parent
-    }
-
-    Loader {
-        id: loginPageLoader
-        source: uiBasePath + "/accountpages/" + "LoginPage.qml"
-        active: false
-        asynchronous: true
-        anchors.fill: parent
-    }
-
-    //welcome screen singal handler, from which we go to either
-    //the Login page or if autologin is enabled then directly to
-    //the Home page.
+    // ─── WelcomeScreen → next screen ─────────────────────────────────────
+    // currentItem changes as pages are pushed/popped; ignoreUnknownSignals
+    // suppresses warnings when the active page has no enterClicked signal.
     Connections {
-        target: welcomeScreenLoader.item
+        target: appStackView.currentItem
+        ignoreUnknownSignals: true
+
         function onEnterClicked() {
-            if (!firstRun) {
-                if (sipAccount.status === RisipAccount.SignedIn) {
-                    loginPageLoader.active = false
-                    mainPageLoader.item.visible = true
-                } else {
-                    mainPageLoader.item.visible
-                            = false //main page is not visible because account is not signed int
-                }
-                welcomeScreenLoader.active = false //disabling welcome screen on enter clicked
-            } else {
-                loginPageLoader.active = true
-                mainPageLoader.item.visible
-                        = false //main page is not visible because account is not signed int
-                welcomeScreenLoader.active = false //disabling welcome screen on enter clicked
-            }
+            if (sipAccount.status === RisipAccount.SignedIn)
+                appStackView.replace(null, mainComp)
+            else
+                appStackView.replace(null, loginComp)
         }
     }
 
-    //connection on active SIP account to handle different account states
+    // ─── SIP account status → navigate ───────────────────────────────────
     Connections {
         target: sipAccount
 
-        //handle signed in/out and errors
         function onStatusChanged(status) {
-            if (sipAccount.status === RisipAccount.SignedIn) {
-                loginPageLoader.active = false
-                mainPageLoader.item.visible = true
-            } else if (Risip.defaultAccount.status === RisipAccount.SignedOut) {
-                loginPageLoader.active = true
-                mainPageLoader.item.visible = false
-            }
+            if (sipAccount.status === RisipAccount.SignedIn)
+                appStackView.replace(null, mainComp)
+            else if (sipAccount.status === RisipAccount.SignedOut)
+                appStackView.replace(null, loginComp)
         }
 
         function onIncomingMessage(message) {
-            var msg = message
-            console.log("INSTANT MESSAGE INCOMING: " + msg.messageBody)
+            console.log("INSTANT MESSAGE INCOMING: " + message.messageBody)
         }
     }
 }
