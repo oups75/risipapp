@@ -30,7 +30,12 @@ namespace risip {
 class RISIP_VOIPSDK_EXPORT RisipRateManager : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+
 public:
+    static RisipRateManager *create(QQmlEngine *, QJSEngine *) { return instance(); }
+
     Q_PROPERTY(RisipCountryRatesModel * countryRatesModel READ countryRatesModel CONSTANT)
 
     static RisipRateManager *instance();

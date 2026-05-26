@@ -17,27 +17,37 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
-import Qt5Compat.GraphicalEffects
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQml.Models
 
 import Risip 1.0
 
 Page {
     id: phoneContactsPageView
 
-    property alias filterPattern: proxyModel.filterPattern
+    property string filterPattern: ""
 
     signal contactClicked
 
     SortFilterProxyModel {
         id: proxyModel
-        sourceModel: RisipContactManager.phoneContactsModel
-        filterRoleName: "fullName" //from model
-        filterCaseSensitivity: Qt.CaseInsensitive
-        ascendingSortOrder: true
-        sortRoleName: "fullName" //from model
+        model: RisipContactManager.phoneContactsModel
+        filters: [
+            FunctionFilter {
+                property string pattern: filterPattern
+                component RoleData: QtObject { property string fullName }
+                function filter(data: RoleData): bool {
+                    if (pattern.length === 0) return true
+                    return data.fullName.toLowerCase().includes(pattern.toLowerCase())
+                }
+                onPatternChanged: proxyModel.invalidate()
+            }
+        ]
+        sorters: [
+            RoleSorter { roleName: "fullName" }
+        ]
     }
 
     ListView {
@@ -55,77 +65,59 @@ Page {
     //list item delegate
     Component {
         id: contactListViewDelegate
-        Rectangle {
-            id: rectangle
-            width: parent.width
+
+        SwipeDelegate {
+            id: contactItem
+            required property string fullName
+            required property string initials
+            width: ListView.view.width
             height: 70
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: {
-                    RisipContactManager.setActivePhoneContact(fullName)
-                    phoneContactsPageView.contactClicked()
+            onClicked: {
+                RisipContactManager.setActivePhoneContact(fullName)
+                phoneContactsPageView.contactClicked()
+            }
+
+            contentItem: RowLayout {
+                spacing: 10
+
+                Rectangle {
+                    id: contactIconBox
+                    Layout.preferredWidth: 45
+                    Layout.preferredHeight: 45
+                    Layout.leftMargin: 10
+                    Layout.alignment: Qt.AlignVCenter
+                    radius: width * 0.5
+                    opacity: 0.7
+                    clip: true
+
+                    Label {
+                        id: initialsTxt
+                        anchors.fill: parent
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        text: initials
+                        textFormat: Text.PlainText
+                        visible: contactPic.status !== Image.Ready
+                    }
+
+                    Image {
+                        id: contactPic
+                        anchors.fill: parent
+                        source: "image://contactIcon/" + fullName
+                        sourceSize: Qt.size(45, 45)
+                        fillMode: Image.PreserveAspectCrop
+                    }
                 }
-            }
 
-            Rectangle {
-                id: contactIconBox
-                width: 45
-                height: 45
-                radius: width * 0.5
-                border.width: 0
-                border.color: "#000000" //"#db0000"
-                opacity: 0.7
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: 10
-            }
-
-            Text {
-                id: initialsTxt
-                anchors.centerIn: contactIconBox
-                text: initials
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.verticalCenter
-                textFormat: Text.PlainText
-            }
-
-            Image {
-                id: contactPic
-                width: 45
-                height: 45
-                anchors.centerIn: contactIconBox
-                source: "image://contactIcon/" + fullName //from model
-                visible: false
-            }
-
-            Rectangle {
-                id: contactPicMask
-                width: 45
-                height: 45
-                radius: width * 0.5
-                visible: false
-                clip: true
-                border.width: 0
-                anchors.centerIn: contactIconBox
-            }
-
-            OpacityMask {
-                id: opacityMask
-                anchors.fill: contactPicMask
-                source: contactPic
-                maskSource: contactPicMask
-            }
-
-            Text {
-                id: fullNameLabel
-                text: fullName //from model
-                font.bold: true
-                anchors.top: parent.top
-                anchors.topMargin: 15
-                anchors.leftMargin: 10
-                anchors.left: contactIconBox.right
-                textFormat: Text.PlainText
+                Label {
+                    id: fullNameLabel
+                    text: fullName
+                    font.bold: true
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignVCenter
+                    textFormat: Text.PlainText
+                }
             }
         }
     }

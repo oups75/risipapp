@@ -17,37 +17,30 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Window 2.2
+import QtQuick
+import QtQuick.Controls
 
-Window {
+Page {
     id: splash
-//    width: 720
-//    height: 1280
-    color: "transparent"
-    modality: Qt.ApplicationModal
-    flags: Qt.SplashScreen
-    visibility: Window.AutomaticVisibility
 
     property int timeoutInterval: 1500
     signal timeout()
 
+    background: Rectangle { color: "#ffffff" }
+
     Image {
         id: splashImage
-        source: "qrc:/images/LaunchScreenImage.png"
         anchors.fill: parent
+        source: "qrc:/images/LaunchScreenImage.png"
+        sourceSize: Qt.size(720, 1280)
+        fillMode: Image.PreserveAspectFit
+        asynchronous: true
     }
 
     Timer {
-        interval: timeoutInterval;
-        running: true;
+        interval: timeoutInterval
+        running: true
         repeat: false
-
-        onTriggered: {
-            visible = false
-            splash.timeout()
-        }
+        onTriggered: splash.timeout()
     }
-
-    Component.onCompleted: visible = true
 }

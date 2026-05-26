@@ -1,6 +1,7 @@
 /***********************************************************************************
 **    Copyright (C) 2016  Petref Saraci
 **    http://risip.io
+**
 **    This program is free software: you can redistribute it and/or modify
 **    it under the terms of the GNU General Public License as published by
 **    the Free Software Foundation, either version 3 of the License, or
@@ -16,31 +17,95 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-
-import QtQuick 2.7
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQml.Models
 
 import Risip 1.0
 
-ContactsPageForm {
-    id: contactsPage
+Page {
+    id: mainContactsPage
 
-    contactViewPage.onBackClicked: {
-        stackView.pop();
-        searchContactInput.visible = true;
+    SortFilterProxyModel {
+        id: sipProxyModel
+        model: RisipContactManager.activeBuddiesModel
+        filters: [
+            FunctionFilter {
+                property string pattern: searchContactInput.text
+                component RoleData: QtObject { property string contact }
+                function filter(data: RoleData): bool {
+                    if (pattern.length === 0) return true
+                    return data.contact.toLowerCase().includes(pattern.toLowerCase())
+                }
+                onPatternChanged: sipProxyModel.invalidate()
+            }
+        ]
+        sorters: [ RoleSorter { roleName: "contact" } ]
     }
 
-    phoneListView.onContactClicked: {
-        stackView.push(contactViewPage);
-        searchContactInput.visible = false;
-    }
+    StackView {
+        id: stackView
+        anchors.fill: parent
+        initialItem: contactPages
 
-    searchContactInput.onTextChanged: {
-        if(contactsListLayout.currentIndex === 0) {
-            phoneListView.filterPattern = searchContactInput.text;
-        } else if(contactsListLayout.currentIndex === 1) {
-            RisipContactManager.activeBuddiesModel.proxy.filterRole = RisipBuddiesModel.ContactRole;
-            RisipContactManager.activeBuddiesModel.proxy.setFilterRegExp(searchContactInput.text);
+        ContactPage { id: contactViewPage }
+
+        Page {
+            id: contactPages
+
+            header: TextField {
+                id: searchContactInput
+                objectName: "searchContactInput"
+                width: parent ? parent.width : 0
+                placeholderText: qsTr("Search Contacts")
+            }
+
+            footer: PageIndicator {
+                count: contentView.count
+                currentIndex: contentView.currentIndex
+            }
+
+            SwipeView {
+                id: contentView
+                objectName: "contentView"
+                anchors.fill: parent
+
+                PhoneContactListView {
+                    id: phoneListView
+                    filterPattern: searchContactInput.text
+                    onContactClicked: {
+                        stackView.push(contactViewPage)
+                        searchContactInput.visible = false
+                    }
+                }
+
+                ListView {
+                    id: sipListView
+                    snapMode: ListView.SnapToItem
+                    clip: true
+                    model: sipProxyModel
+
+                    delegate: SwipeDelegate {
+                        required property string contact
+                        width: ListView.view.width
+                        height: 50
+                        text: contact
+                        font.bold: true
+                        font.pointSize: 12
+                    }
+                }
+
+                Item {} // Favorites — placeholder
+            }
         }
     }
 
+    Connections {
+        target: contactViewPage
+        function onBackClicked() {
+            stackView.pop()
+            searchContactInput.visible = true
+        }
+    }
 }

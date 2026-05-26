@@ -31,6 +31,7 @@ class RisipPhoneNumbersModel;
 class RISIP_VOIPSDK_EXPORT RisipPhoneContact : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
 
     Q_PROPERTY(int contactId READ contactId NOTIFY contactIdChanged)

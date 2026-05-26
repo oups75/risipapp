@@ -16,28 +16,36 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-
+#include "risipglobals.h"
 #include <QGuiApplication>
-
-#include "risip.h"
-#include "risipapplicationsettings.h"
-#include "risipuiloader.h"
-
+#include <QQmlApplicationEngine>
+#include "risipcontactimageprovider.h"
+#include "risipcountryflagimageprovider.h"
+#include "risipglobals.h"
+#include "risipcontactimageprovider.h"
+#include "risipcountryflagimageprovider.h"
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+    app.setOrganizationName("Soloway");
+    app.setOrganizationDomain("solowaytech.com");
+    app.setApplicationName("Solo IA Voip");
+    QQmlApplicationEngine engine;
+  engine.addImageProvider("contactIcon", new risip::RisipContactImageProvider);
+   engine.addImageProvider("countryFlags", new RisipCountryFlagImageProvider);
 
-    risip::RisipApplicationSettings::instance()->setOrganizationName(QString("risipapp"));
-    risip::RisipApplicationSettings::instance()->setApplicationName(QString("risipapp"));
-    risip::RisipApplicationSettings::instance()->setOrganizationDomain(QString("http://risip.io"));
-
-    //risi wrapper object - registering the c++ classes to the QML engine
-    risip::Risip::registerToQml();
-
+    const QUrl url(QStringLiteral("qrc:/ui/base/Main.qml"));
+    QObject::connect(
+        &engine,
+        &QQmlApplicationEngine::objectCreationFailed,
+        &app,
+        [] { exit(-1); },
+        Qt::QueuedConnection);
+    engine.load(url);
     //the ui loader resolves which ui to be loaded for the platform/operating sytem
-    risip::RisipUiLoader ui;
-    ui.setQmlFile("qrc:/ui/base/Main.qml");
-    ui.start();
+    //risip::RisipUiLoader ui;
+    //ui.setQmlFile("qrc:/ui/base/Main.qml");
+    //ui.start();
 
     return app.exec();
 }

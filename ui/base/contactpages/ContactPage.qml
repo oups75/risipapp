@@ -18,9 +18,9 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import "../risipcomponents"
 import Risip 1.0
@@ -35,121 +35,96 @@ Page {
 
     header: ToolBar {
         focus: true
-                background: Rectangle {
-                    implicitHeight: 40
-                    color: "#ffffff"
-                }
-
-        Row{
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: parent.left
-
-            Arrow {
-                orientation: "left"
-                Layout.alignment: Qt.AlignVCenter
-            }
-
-            Label {
-                text: qsTr("Contacts")
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: { root.backClicked(); }
-                }
-
-                Layout.alignment: Qt.AlignVCenter
-            }
+        background: Rectangle {
+            implicitHeight: 40
+            color: "#ffffff"
         }
 
-        Label {
-            text: qsTr("Favorite")
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
+        RowLayout {
+            anchors.fill: parent
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: { root.favoriteClicked(); }
-            }
+            Arrow { orientation: "left" }
+            ToolButton { text: qsTr("Contacts"); flat: true; onClicked: root.backClicked() }
+            Item { Layout.fillWidth: true }
+            ToolButton { text: qsTr("Favorite"); flat: true; onClicked: root.favoriteClicked() }
         }
-
-        // } //end of toolbar layout
-
     } // end of header
-
-    ColumnLayout {
-        id: columnLayout
-        spacing: 20
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top : parent.top
-        anchors.topMargin: 20
-
-        Rectangle {
-            id: contactIconBox
-            width: 80
-            height: 80
-            radius: width * 0.5
-            Layout.alignment: Qt.AlignHCenter
-
-            Text {
-                text: phoneContact.initials
-                anchors.centerIn: parent
-            }
-
-            Image {
-                id: contactIcon
-                width: 80
-                height: 80
-                anchors.centerIn: parent
-                source: "image://contactIcon/" + phoneContact.fullName
-            }
-        }
-
-        Text {
-            id: contactNameLabel
-            font.bold: true
-            text: phoneContact.fullName
-            Layout.alignment: Qt.AlignHCenter
-        }
-    } //end of contact header
 
     ListView {
         id: phoneNumberViewer
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: columnLayout.bottom
-        anchors.topMargin: 30
-        anchors.bottom: parent.bottom
+        anchors.fill: parent
         clip: true
         snapMode: ListView.SnapToItem
-        width: parent.width
 
         model: phoneContact.phoneNumbersModel
         delegate: phoneNumberDelegate
+
+        header: ColumnLayout {
+            id: contactHeader
+            width: parent ? parent.width : 0
+            spacing: 20
+
+            Item { Layout.preferredHeight: 20 }
+
+            Rectangle {
+                id: contactIconBox
+                width: 80
+                height: 80
+                radius: width * 0.5
+                Layout.alignment: Qt.AlignHCenter
+
+                Label {
+                    anchors.fill: parent
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: phoneContact.initials
+                    visible: contactIcon.status !== Image.Ready
+                }
+
+                Image {
+                    id: contactIcon
+                    anchors.fill: parent
+                    fillMode: Image.PreserveAspectCrop
+                    source: "image://contactIcon/" + phoneContact.fullName
+                    sourceSize: Qt.size(80, 80)
+                }
+            }
+
+            Label {
+                id: contactNameLabel
+                font.bold: true
+                text: phoneContact.fullName
+                Layout.alignment: Qt.AlignHCenter
+            }
+
+            Item { Layout.preferredHeight: 10 }
+        }
     }
 
     Component {
         id: phoneNumberDelegate
-        Rectangle {
-            id: phoneNumberFrame
-            width: parent.width
-            height: phoneNumberBox.height + 15
 
-            CountryFlag {
-                id: countryFlagIcon
-                code: countryCode
-                anchors.right:  phoneNumberBox.left
-                anchors.rightMargin: 5
-                anchors.verticalCenter: parent.verticalCenter
+        SwipeDelegate {
+            id: phoneNumberItem
+            required property string fullNumber
+            required property string countryCode
+            width: ListView.view.width
+            height: 55
+
+            onClicked: RisipCallManager.callPhone(fullNumber)
+
+            contentItem: RowLayout {
+                CountryFlag {
+                    id: countryFlagIcon
+                    code: countryCode
+                }
+
+                Label {
+                    id: phoneNumberLabel
+                    text: fullNumber
+                    Layout.fillWidth: true
+                }
             }
-
-            RisipButton {
-                id: phoneNumberBox
-                height: 40
-                text:  fullNumber
-                anchors.centerIn: parent
-                border.width: 0
-                onClicked: RisipCallManager.callPhone(fullNumber);
-            }
-
-        } //end of delegate
+        }
     }
 }

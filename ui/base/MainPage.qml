@@ -17,10 +17,10 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
-import QtQuick.Controls.Material 2.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls.Material
 
 import "settingspages"
 import "callpages"
@@ -45,41 +45,31 @@ Page {
     property string uiBasePath: "qrc:/ui/base/"
     property RisipAccount sipAccount: Risip.defaultAccount
 
+    readonly property var tabComponents: [contactsComp, dialComp, homeComp, settingsComp]
+
     Component.onCompleted: {
         Risip.accessPhoneContacts();
         Risip.accessPhoneMedia();
+        tabStack.push(tabComponents[mainTabBar.currentIndex])
     }
 
     header: MainToolBar { id: mainToolBar }
     footer: MainTabBar { id: mainTabBar }
 
-    StackLayout {
-        id: stackLayout
-        currentIndex: mainTabBar.currentIndex
+    StackView {
+        id: tabStack
         anchors.fill: mainPage.contentItem
+    }
 
-        PageLoader {
-            id: contactsPageLoader
-            source: uiBasePath + "/contactpages/" + "ContactsPage.qml"
-            active: true
-        }
+    Component { id: contactsComp; ContactsPage {} }
+    Component { id: dialComp;     DialPage     {} }
+    Component { id: homeComp;     HomePage     {} }
+    Component { id: settingsComp; SettingsPage {} }
 
-        PageLoader {
-            id: dialPageLoader
-            source: uiBasePath + "/callpages/" + "DialPage.qml"
-            active: true
-        }
-
-        PageLoader {
-            id: homePageLoader
-            source: uiBasePath + "HomePage.qml"
-            active: true
-        }
-
-        PageLoader {
-            id: settingsPageLoader
-            source: uiBasePath + "/settingspages/" + "SettingsPage.qml"
-            active: true
+    Connections {
+        target: mainTabBar
+        function onCurrentIndexChanged() {
+            tabStack.replace(null, tabComponents[mainTabBar.currentIndex])
         }
     }
 

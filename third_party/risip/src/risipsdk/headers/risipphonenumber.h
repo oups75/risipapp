@@ -30,6 +30,7 @@ class RisipPhoneContact;
 class RISIP_VOIPSDK_EXPORT RisipPhoneNumber : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     Q_PROPERTY(RisipPhoneContact *phoneContact READ phoneContact WRITE setPhoneContact NOTIFY phoneContactChanged)
     Q_PROPERTY(QString rawNumber READ rawNumber WRITE setRawNumber NOTIFY rawNumberChanged)

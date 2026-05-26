@@ -17,17 +17,17 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-import QtQuick 2.7
-import QtQuick.Window 2.2
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
 
 import Risip 1.0
 
-Item {
+ApplicationWindow {
     id: root
     width: 720
     height: 1280
+    visible: true
 
     Material.theme: Material.Light
     Material.background: "#FFFFFF"
@@ -40,10 +40,10 @@ Item {
     property RisipEndpoint sipEndpoint: Risip.sipEndpoint
 
     Component.onCompleted: {
-        sipEndpoint.start()
-
-        //reading settings - TODO can be done at any point
+        // Read settings first so defaultAccount is set before endpoint starts.
+        // autoSignIn is triggered in onStatusChanged once endpoint is ready.
         Risip.readSettings()
+        sipEndpoint.start()
     }
 
     Component.onDestruction: {
@@ -53,39 +53,31 @@ Item {
         Risip.saveSettings()
     }
 
-    Loader {
-        id: splashScreenLoader
-        source: uiBasePath + "SplashScreen.qml"
-        active: true
-        width: root.width
-        height: height.height
-        z: 1
+    StackView {
+        id: appStack
+        anchors.fill: parent
+        initialItem: splashComp
     }
 
-    Loader {
-        id: mainWindowLoader
-        active: true
-        asynchronous: true
-        visible: false
-        source: uiBasePath + "MainWindow.qml"
-    }
+    Component { id: splashComp;      SplashScreen {} }
+    Component { id: mainWindowComp;  MainWindow   {} }
 
-    //handle splaschreen signals - when it times out what comes first!
     Connections {
-        target: splashScreenLoader.item
-        function onTimeout() {
-            mainWindowLoader.item.visible = true
-            splashScreenLoader.active = false
-        }
+        target: appStack.currentItem
+        ignoreUnknownSignals: true
+        function onTimeout() { appStack.replace(null, mainWindowComp) }
     }
 
-    //check on sip endpoint statu - > default account can login now
+    // When endpoint starts, auto-login any account with autoSignIn=true
     Connections {
         target: sipEndpoint
 
         function onStatusChanged(status) {
-            if (sipEndpoint.status === RisipEndpoint.Started)
-                console.log("RISIP Engine started!")
+            if (sipEndpoint.status !== RisipEndpoint.Started)
+                return
+            console.log("RISIP Engine started!")
+            if (sipAccount && sipAccount.autoSignIn)
+                sipAccount.login()
         }
     }
 }

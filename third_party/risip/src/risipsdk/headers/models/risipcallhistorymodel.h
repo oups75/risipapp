@@ -31,6 +31,7 @@ class RisipCall;
 class RISIP_VOIPSDK_EXPORT RisipCallHistoryModel : public QAbstractListModel
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     enum CallDataRole {
         CallContactRole = Qt::UserRole + 1, //callContact

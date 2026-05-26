@@ -33,6 +33,7 @@ class RisipAccount;
 class RISIP_VOIPSDK_EXPORT RisipMessage : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
     enum Status {
@@ -83,8 +84,8 @@ public:
     SendInstantMessageParam messageParamForSend();
 
 Q_SIGNALS:
-    void messageBodyChanged(QString &message);
-    void contentTypeChanged(QString &contentType);
+    void messageBodyChanged(const QString &message);
+    void contentTypeChanged(const QString &contentType);
     void buddyChanged(RisipBuddy *buddy);
     void statusChanged(int status);
     void directionChanged(int direction);

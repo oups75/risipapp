@@ -34,6 +34,7 @@ class PjsipEndpoint;
 class RISIP_VOIPSDK_EXPORT RisipEndpoint : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     enum Status {
         Started = 1,

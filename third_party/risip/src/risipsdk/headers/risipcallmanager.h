@@ -37,7 +37,12 @@ class RisipPhoneNumber;
 class RISIP_VOIPSDK_EXPORT RisipCallManager : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+
 public:
+    static RisipCallManager *create(QQmlEngine *, QJSEngine *) { return instance(); }
+
     Q_PROPERTY(RisipAccount * activeAccount READ activeAccount WRITE setActiveAccount NOTIFY activeAccountChanged)
     Q_PROPERTY(RisipCall * activeCall READ activeCall NOTIFY activeCallChanged)
     Q_PROPERTY(QAbstractItemModel * activeCallHistoryModel READ activeCallHistoryModel WRITE setActiveCallHistoryModel NOTIFY activeCallHistoryModelChanged)

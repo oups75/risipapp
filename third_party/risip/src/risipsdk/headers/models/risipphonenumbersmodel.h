@@ -29,6 +29,7 @@ namespace risip {
 class RISIP_VOIPSDK_EXPORT RisipPhoneNumbersModel : public QAbstractListModel
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     enum RisipPhoneNumbersModelDataRole {
         FullNumber = Qt::UserRole + 1,

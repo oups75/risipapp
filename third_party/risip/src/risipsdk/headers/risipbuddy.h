@@ -38,6 +38,7 @@ class PjsipBuddy;
 class RISIP_VOIPSDK_EXPORT RisipBuddy : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     enum Presence {
         Online = 1,
@@ -93,7 +94,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void presenceChanged(int presence);
     void accountChanged(RisipAccount *account);
-    void uriChanged(QString &uri);
+    void uriChanged(const QString &uri);
     void contactChanged(const QString &contact);
     void typeChanged(int type);
     void validChanged(bool valid);

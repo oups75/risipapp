@@ -17,37 +17,45 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
-Item {
+SwipeDelegate {
     id: root
 
-    RowLayout {
+    required property string callContact
+    required property string callDuration
+    required property string callDirection
+    required property string callTimestamp
+
+    width: ListView.view ? ListView.view.width : 0
+    height: 50
+
+    contentItem: RowLayout {
         spacing: 20
 
-        Text {
+        Label {
             id: contactLabel
-            text: model.callContact
+            text: callContact
             color: "#000000"
         }
 
-        Text {
-            id: callDuration
-            text: model.callDuration
+        Label {
+            id: callDurationLabel
+            text: callDuration
             color: "#000000"
         }
 
-        Text {
-            id: callDirection
-            text: model.callDirection
+        Label {
+            id: callDirectionLabel
+            text: callDirection
             color: "#000000"
         }
 
-        Text {
-            id: callTimestamp
-            text: model.callTimestamp
+        Label {
+            id: callTimestampLabel
+            text: callTimestamp
             color: "#000000"
         }
     }

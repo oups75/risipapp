@@ -42,6 +42,7 @@ class PjsipAccount;
 class RISIP_VOIPSDK_EXPORT RisipAccount: public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
     enum Status {

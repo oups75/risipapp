@@ -32,9 +32,6 @@
 #include "risipphonenumber.h"
 #include "risipratemanager.h"
 
-#include "utils/stopwatch.h"
-#include "utils/qqmlsortfilterproxymodel.h"
-
 #include "models/risipcallhistorymodel.h"
 #include "models/risipcountryratesmodel.h"
 #include "models/risipphonecontactsmodel.h"
@@ -58,71 +55,6 @@ public:
     RisipAccountListModel *accountsModel;
     RisipEndpoint sipEndpoint;
 };
-
-/**
- * @brief risipSingletonProvider
- * @param engine
- * @param scriptEngine
- * @return
- *
- * Risip singleton object provider for the QML engine.
- */
-static QObject *risipSingletonProvider(QQmlEngine *engine, QJSEngine *scriptEngine)
-{
-    Q_UNUSED(engine)
-    Q_UNUSED(scriptEngine)
-
-    return Risip::instance();
-}
-
-/**
- * @brief risipCallManagerSingletonProvider
- * @param engine
- * @param scriptEngine
- * @return
- *
- * RisipCallManager singleton object provider for the QML engine.
- */
-static QObject *risipCallManagerSingletonProvider(QQmlEngine *engine, QJSEngine *scriptEngine)
-{
-    Q_UNUSED(engine)
-    Q_UNUSED(scriptEngine)
-
-    return RisipCallManager::instance();
-}
-
-/**
- * @brief risipContactManagerSingletonProvider
- * @param engine
- * @param scriptEngine
- * @return
- *
- * RisipContactManager singleton object provider for the QML engine.
- */
-static QObject *risipContactManagerSingletonProvider(QQmlEngine *engine, QJSEngine *scriptEngine)
-{
-    Q_UNUSED(engine)
-    Q_UNUSED(scriptEngine)
-
-    return RisipContactManager::instance();
-}
-
-static QObject *risipRateManagerSingletonProvider(QQmlEngine *engine, QJSEngine *scriptEngine)
-{
-    Q_UNUSED(engine)
-    Q_UNUSED(scriptEngine)
-
-    return RisipRateManager::instance();
-}
-
-static QObject *risipApplicationSingletonProvider(QQmlEngine *engine, QJSEngine *scriptEngine)
-{
-    Q_UNUSED(engine)
-    Q_UNUSED(scriptEngine)
-
-    return RisipApplicationSettings::instance();
-}
-
 
 Risip *Risip::m_risipInstance = NULL;
 Risip *Risip::instance()
@@ -184,37 +116,6 @@ void Risip::setDefaultAccount(const QString &uri)
     emit defaultAccountChanged(m_data->accountsModel->defaultAccount());
 }
 
-void Risip::registerToQml()
-{
-    qmlRegisterSingletonType<Risip>(RisipSettingsParam::risipQmlURI, 1, 0, "Risip", risipSingletonProvider);
-    qmlRegisterSingletonType<RisipCallManager>(RisipSettingsParam::risipQmlURI, 1, 0,
-                                               "RisipCallManager", risipCallManagerSingletonProvider);
-    qmlRegisterSingletonType<RisipContactManager>(RisipSettingsParam::risipQmlURI, 1, 0,
-                                                  "RisipContactManager", risipContactManagerSingletonProvider);
-
-    qmlRegisterSingletonType<RisipRateManager>(RisipSettingsParam::risipQmlURI, 1, 0,
-                                               "RisipRateManager", risipRateManagerSingletonProvider);
-    qmlRegisterSingletonType<RisipApplicationSettings>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipApplicationSettings",
-                                                       risipApplicationSingletonProvider);
-
-    qmlRegisterType<RisipEndpoint>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipEndpoint");
-    qmlRegisterType<RisipAccount>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipAccount");
-    qmlRegisterType<RisipBuddy>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipBuddy");
-    qmlRegisterType<RisipCall>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipCall");
-    qmlRegisterType<RisipAccountConfiguration>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipAccountConfiguration");
-    qmlRegisterType<RisipMedia>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipMedia");
-    qmlRegisterType<RisipMessage>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipMessage");
-    qmlRegisterType<RisipCallHistoryModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipCallHistoryModel");
-    qmlRegisterType<RisipBuddiesModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipBuddiesModel");
-    qmlRegisterType<RisipContactHistoryModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipContactHistoryModel");
-    qmlRegisterType<RisipPhoneContactsModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipPhoneContactsModel");
-    qmlRegisterType<RisipPhoneContact>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipPhoneContact");
-    qmlRegisterType<RisipPhoneNumber>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipPhoneNumber");
-    qmlRegisterType<RisipPhoneNumbersModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipPhoneNumbersModel");
-    qmlRegisterType<RisipCountryRatesModel>(RisipSettingsParam::risipQmlURI, 1, 0, "RisipCountryRatesModel");
-    qmlRegisterType<StopWatch>(RisipSettingsParam::risipQmlURI, 1, 0, "StopWatch");
-    qmlRegisterType<qqsfpm::QQmlSortFilterProxyModel>(RisipSettingsParam::risipQmlURI, 1, 0, "SortFilterProxyModel");
-}
 
 RisipAccount *Risip::accountForUri(const QString &accountUri)
 {
@@ -335,7 +236,8 @@ bool Risip::saveSettings()
 {
     QSettings settings(QCoreApplication::organizationName(), QCoreApplication::applicationName());
     settings.setValue(RisipSettingsParam::TotalAccounts, m_data->accountsModel->rowCount());
-    settings.setValue(RisipSettingsParam::FirstRun, true); //FIXME always to true for testing
+    // firstRun = true only when there are no accounts yet
+    settings.setValue(RisipSettingsParam::FirstRun, m_data->accountsModel->rowCount() == 0);
 
     if(defaultAccount()) {
         qDebug()<<"SAVING DEFAULT ACCOUNT " << defaultAccount()->configuration()->uri();

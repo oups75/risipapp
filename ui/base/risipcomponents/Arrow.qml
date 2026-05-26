@@ -18,7 +18,7 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
+import QtQuick
 
 Item {
     id: root
@@ -31,7 +31,8 @@ Item {
         id: icon
         width: root.width
         height: root.height
-        source: "qrc:/images/icons/128/ArrowLeftRed.png";
+        source: "qrc:/images/icons/128/ArrowLeftRed.png"
+        sourceSize: Qt.size(root.width, root.height)
     }
 
     onOrientationChanged: {

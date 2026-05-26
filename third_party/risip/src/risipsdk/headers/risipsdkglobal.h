@@ -21,6 +21,34 @@
 #define RISIPSDKGLOBAL_H
 
 #include <QtCore/qglobal.h>
+#include <QtCore/qmetatype.h>
+#include <QtQml/qqmlregistration.h>
+
+class QQmlEngine;
+class QJSEngine;
+
+// Forward declarations for all Risip types so Q_DECLARE_OPAQUE_POINTER
+// can be applied centrally — prevents constexpr meta-object failures when
+// a class is only forward-declared but used in a Q_PROPERTY or signal.
+namespace risip {
+class RisipAccount;
+class RisipAccountConfiguration;
+class RisipBuddy;
+class RisipEndpoint;
+class RisipMessage;
+class RisipPhoneContact;
+class RisipPhoneNumber;
+class RisipPhoneNumbersModel;
+}
+
+Q_DECLARE_OPAQUE_POINTER(risip::RisipAccount*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipAccountConfiguration*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipBuddy*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipEndpoint*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipMessage*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipPhoneContact*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipPhoneNumber*)
+Q_DECLARE_OPAQUE_POINTER(risip::RisipPhoneNumbersModel*)
 
 namespace risip {
 

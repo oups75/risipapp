@@ -40,8 +40,11 @@ class RisipCallManager;
 class RISIP_VOIPSDK_EXPORT Risip: public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
 
 public:
+    static Risip *create(QQmlEngine *, QJSEngine *) { return instance(); }
     enum SipResponseCode {
         PJSIP_SC_TRYING = 100,
         PJSIP_SC_RINGING = 180,
@@ -124,7 +127,6 @@ public:
 
     ~Risip();
     static Risip *instance();
-    static void registerToQml();
 
     RisipEndpoint *sipEndpoint();
     risip::RisipAccount *defaultAccount() const;

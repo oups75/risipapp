@@ -38,6 +38,7 @@ class PjsipCall;
 class RISIP_VOIPSDK_EXPORT RisipCall : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
 

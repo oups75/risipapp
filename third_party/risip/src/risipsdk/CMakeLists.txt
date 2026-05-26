@@ -21,9 +21,7 @@ set(RISIPSDK_SOURCES
     risipphonenumber.cpp models/risipabstractbuddymodel.cpp
     models/risipcallhistorymodel.cpp models/risipphonecontactsmodel.cpp
     models/risipcountryratesmodel.cpp models/risipphonenumbersmodel.cpp
-    apploader/risipapplicationsettings.cpp apploader/risipuiloader.cpp
-    utils/qqmlsortfilterproxymodel.cpp utils/filter.cpp utils/sorter.cpp
-    utils/stopwatch.cpp models/risipaccountlistmodel.cpp
+ models/risipaccountlistmodel.cpp
 )
 
 if(ANDROID)
@@ -54,8 +52,6 @@ set(RISIPSDK_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipphonecontact.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipphonenumber.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/risipratemanager.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/apploader/risipapplicationsettings.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/apploader/risipuiloader.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipabstractbuddymodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipaccountlistmodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipcallhistorymodel.h
@@ -63,14 +59,19 @@ set(RISIPSDK_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipphonecontactsmodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipphonenumbersmodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/headers/models/risipcountryratesmodel.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/filter.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/qqmlsortfilterproxymodel.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/sorter.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/headers/utils/stopwatch.h
+
 )
 
-qt_add_library(risipsdk SHARED ${RISIPSDK_SOURCES} ${RISIPSDK_HEADERS})
+qt_add_library(risipsdk STATIC ${RISIPSDK_SOURCES} ${RISIPSDK_HEADERS})
 set_target_properties(risipsdk PROPERTIES AUTOMOC ON)
+
+# Declare the QML module — embeds qmldir as resource, enables QML_ELEMENT macros.
+# Without NO_PLUGIN Qt generates risipsdkplugin (STATIC); call
+# qt_import_qml_plugins(target) in each executable to import it.
+qt_add_qml_module(risipsdk
+    URI "Risip"
+    VERSION 1.0
+)
 
 target_sources(risipsdk PRIVATE
     # ${RISIP_SOURCE_DIR}/flagicons.qrc # MISSING: flag images not in repo (optional for prototype)

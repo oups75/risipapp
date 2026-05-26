@@ -17,49 +17,129 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
-import QtQuick 2.7
-
-import "../risipcomponents"
 import Risip 1.0
+import "../risipcomponents"
 
-CallPageForm {
-    id: callPage;
+Page {
+    id: callPage
+
     visible: false
+    hoverEnabled: true
 
     property RisipCall activeCall
 
-    callDurationLabel.text: stopWatch.elapsedTimeText;
+    // ── UI ───────────────────────────────────────────────────────────────────
 
-    answerCallButton.onClicked: activeCall.answer();
-    endCallButton.onClicked: activeCall.hangup();
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 0
 
-    micButton.onCheckedChanged: {
-        if(micButton.checked)
-            activeCall.media.micVolume = 0.0;
-        else
-            activeCall.media.micVolume = 1.0;
+        Item { Layout.fillHeight: true }
+
+        Label {
+            id: usernameLabel
+            Layout.alignment: Qt.AlignHCenter
+            font.bold: true
+            font.pointSize: 20
+        }
+
+        Item { Layout.preferredHeight: 50 }
+
+        ColumnLayout {
+            id: callStatusLayout
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 15
+
+            Label {
+                id: statusLabel
+                objectName: "statusLabel"
+                text: qsTr("...")
+                font.pointSize: 15
+                font.italic: true
+            }
+
+            Label {
+                id: callDurationLabel
+                text: stopWatch.elapsedTimeText
+            }
+        }
+
+        Item { Layout.fillHeight: true }
+
+        RowLayout {
+            id: callMediaButtonLayout
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 20
+
+            RisipButton {
+                id: micButton
+                objectName: "micButton"
+                Layout.preferredWidth: 40
+                Layout.preferredHeight: 40
+                iconNormal: "qrc:/images/icons/32/MicrophoneBlack.png"
+                iconAlternate: "qrc:/images/icons/32/MicrophoneRed.png"
+                checkable: true
+                radius: width * 0.5
+                onCheckedChanged: {
+                    activeCall.media.micVolume = checked ? 0.0 : 1.0
+                }
+            }
+        }
+
+        Item { Layout.preferredHeight: 60 }
+
+        RowLayout {
+            id: callButtonLayout
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 20
+
+            RisipButton {
+                id: answerCallButton
+                objectName: "answerCallButton"
+                Layout.preferredWidth: 80
+                text: qsTr("Answer")
+                onClicked: activeCall.answer()
+            }
+
+            RisipButton {
+                id: endCallButton
+                objectName: "endCallButton"
+                Layout.preferredWidth: 80
+                text: qsTr("End")
+                onClicked: activeCall.hangup()
+            }
+        }
+
+        Item { Layout.preferredHeight: 25 }
     }
 
-    RisipTimer {
-        id: stopWatch
-    }
+    // ── Timer ────────────────────────────────────────────────────────────────
+
+    RisipTimer { id: stopWatch }
+
+    // ── Connections ──────────────────────────────────────────────────────────
+    // Connections drive: state name, visibility, stopWatch side-effects.
+    // States (below) drive: statusLabel.text, answerCallButton.enabled.
 
     Connections {
         target: RisipCallManager
 
         function onIncomingCall(call) {
-            callPage.activeCall = call;
-            callPage.state = "incoming";
-            callStatusChangeHandler(callPage.activeCall.status)
-            callPage.usernameLabel.text = callPage.activeCall.buddy.contact
+            callPage.activeCall = call
+            callPage.visible = true
+            callPage.state = "incoming"
+            usernameLabel.text = call.buddy.contact
         }
 
         function onOutgoingCall(call) {
-            callPage.activeCall = call;
-            callPage.state = "outgoing"
-            callStatusChangeHandler(callPage.activeCall.status);
-            callPage.usernameLabel.text = callPage.activeCall.buddy.contact
+            callPage.activeCall = call
+            callPage.visible = true
+            callPage.state = "calling"
+            usernameLabel.text = call.buddy.contact
         }
     }
 
@@ -67,51 +147,69 @@ CallPageForm {
         target: activeCall
 
         function onErrorCodeChanged(code) {
-            console.log("CALL ERROR NOW : " + code);
-            statusLabel.text = "...";
-            callPage.visible = false;
+            console.log("CALL ERROR: " + code)
+            stopWatch.reset()
+            stopWatch.stop()
+            callPage.visible = false
+            callPage.state = ""
         }
-        function onStatusChanged() { callStatusChangeHandler(activeCall.status) }
-    }
 
-    function callStatusChangeHandler(status) {
-        console.log("CALL STATUS: " + status);
-
-        switch (status) {
-        case RisipCall.CallConfirmed:
-            statusLabel.text = "Connected!";
-            callPage.state = "incall";
-            callPage.visible = true;
-            stopWatch.start();
-            break;
-        case RisipCall.CallDisconnected:
-            statusLabel.text = "Disconnected";
-            callPage.visible = false;
-            stopWatch.reset();
-            stopWatch.stop();
-            break;
-        case RisipCall.CallEarly:
-            statusLabel.text = "Ringing..";
-            callPage.visible = true;
-            break;
-        case RisipCall.ConnectingToCall:
-            statusLabel.text = "Connecting..";
-            callPage.visible = true;
-            break;
-        case RisipCall.IncomingCallStarted:
-            statusLabel.text = "Incoming call!"
-            callPage.visible = true;
-            break;
-        case RisipCall.OutgoingCallStarted:
-            statusLabel.text = "Calling.."
-            callPage.visible = true;
-            break;
-        case RisipCall.Null:
-            statusLabel.text = "...";
-            callPage.visible = false;
-            stopWatch.reset();
-            stopWatch.stop();
-            break;
+        function onStatusChanged() {
+            console.log("CALL STATUS: " + activeCall.status)
+            switch (activeCall.status) {
+            case RisipCall.IncomingCallStarted:
+                callPage.visible = true;  callPage.state = "incoming";     break
+            case RisipCall.OutgoingCallStarted:
+                callPage.visible = true;  callPage.state = "calling";      break
+            case RisipCall.CallEarly:
+                callPage.visible = true;  callPage.state = "ringing";      break
+            case RisipCall.ConnectingToCall:
+                callPage.visible = true;  callPage.state = "connecting";   break
+            case RisipCall.CallConfirmed:
+                callPage.visible = true;  callPage.state = "incall"
+                stopWatch.start();                                          break
+            case RisipCall.CallDisconnected:
+                callPage.visible = false; callPage.state = "disconnected"
+                stopWatch.reset(); stopWatch.stop();                        break
+            case RisipCall.Null:
+                callPage.visible = false; callPage.state = ""
+                stopWatch.reset(); stopWatch.stop();                        break
+            }
         }
     }
+
+    // ── States ───────────────────────────────────────────────────────────────
+    // Each state declares only the UI properties it changes from their base value.
+    // answerCallButton.enabled base = true; statusLabel.text base = qsTr("...").
+
+    states: [
+        State {
+            name: "incoming"
+            PropertyChanges { statusLabel.text: qsTr("Incoming call!") }
+        },
+        State {
+            name: "calling"
+            PropertyChanges { statusLabel.text: qsTr("Calling..") }
+            PropertyChanges { answerCallButton.enabled: false }
+        },
+        State {
+            name: "ringing"
+            PropertyChanges { statusLabel.text: qsTr("Ringing..") }
+            PropertyChanges { answerCallButton.enabled: false }
+        },
+        State {
+            name: "connecting"
+            PropertyChanges { statusLabel.text: qsTr("Connecting..") }
+            PropertyChanges { answerCallButton.enabled: false }
+        },
+        State {
+            name: "incall"
+            PropertyChanges { statusLabel.text: qsTr("Connected!") }
+            PropertyChanges { answerCallButton.enabled: false }
+        },
+        State {
+            name: "disconnected"
+            PropertyChanges { statusLabel.text: qsTr("Disconnected") }
+        }
+    ]
 }

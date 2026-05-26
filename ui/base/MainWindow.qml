@@ -16,10 +16,10 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-import QtQuick 2.7
-import QtQuick.Window 2.2
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls
+import QtQuick.Controls.Material
 
 import "accountpages"
 
@@ -34,6 +34,7 @@ ApplicationWindow {
     property string uiBasePath: "qrc:/ui/base/"
     property bool firstRun: Risip.firstRun
     property RisipAccount sipAccount: Risip.defaultAccount
+    property var welcomeScreenItem: null
 
     // ─── Navigation stack ────────────────────────────────────────────────
     StackView {
@@ -49,7 +50,7 @@ ApplicationWindow {
     // Push the correct first screen after the window is constructed
     Component.onCompleted: {
         if (firstRun)
-            appStackView.push(welcomeComp)
+            welcomeScreenItem = appStackView.push(welcomeComp)
         else if (sipAccount.status === RisipAccount.SignedIn)
             appStackView.push(mainComp)
         else
@@ -57,11 +58,10 @@ ApplicationWindow {
     }
 
     // ─── WelcomeScreen → next screen ─────────────────────────────────────
-    // currentItem changes as pages are pushed/popped; ignoreUnknownSignals
-    // suppresses warnings when the active page has no enterClicked signal.
+    // Target is set to the WelcomeScreen instance on first run; null otherwise.
+    // No ignoreUnknownSignals needed — target is known to have enterClicked.
     Connections {
-        target: appStackView.currentItem
-        ignoreUnknownSignals: true
+        target: welcomeScreenItem
 
         function onEnterClicked() {
             if (sipAccount.status === RisipAccount.SignedIn)
@@ -76,10 +76,13 @@ ApplicationWindow {
         target: sipAccount
 
         function onStatusChanged(status) {
-            if (sipAccount.status === RisipAccount.SignedIn)
+            if (sipAccount.status === RisipAccount.SignedIn) {
                 appStackView.replace(null, mainComp)
-            else if (sipAccount.status === RisipAccount.SignedOut)
+                // Add test SIP contact — baresip hermes-test on same Asterisk
+                sipAccount.addBuddy("sip:hermes-test@127.0.0.1")
+            } else if (sipAccount.status === RisipAccount.SignedOut) {
                 appStackView.replace(null, loginComp)
+            }
         }
 
         function onIncomingMessage(message) {

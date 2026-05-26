@@ -18,9 +18,10 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQml.Models
 
 import Risip 1.0
 
@@ -33,62 +34,55 @@ Page {
 
     SortFilterProxyModel {
         id: proxyModel
-        sourceModel: RisipRateManager.countryRatesModel
-        filterRoleName: "countryName"
-        filterCaseSensitivity: Qt.CaseInsensitive
-        ascendingSortOrder: true
-        sortRoleName: "countryName"
-        filterPattern: countrySearchBox.text
+        model: RisipRateManager.countryRatesModel
+        filters: [
+            FunctionFilter {
+                property string pattern: countrySearchBox.text
+                component RoleData: QtObject { property string countryName }
+                function filter(data: RoleData): bool {
+                    if (pattern.length === 0) return true
+                    return data.countryName.toLowerCase().includes(pattern.toLowerCase())
+                }
+                onPatternChanged: proxyModel.invalidate()
+            }
+        ]
+        sorters: [
+            RoleSorter { roleName: "countryName" }
+        ]
     }
 
-    ColumnLayout {
-        id: columnLayout
-        spacing: 10
-        anchors.fill: root.contentItem
-        anchors.topMargin: 10
+    ListView {
+        id: listView
+        anchors.fill: parent
+        smooth: true
+        cacheBuffer: 300
+        snapMode: ListView.SnapToItem
+        clip: true
+        model: proxyModel
+        delegate: listViewDelegate
 
-        LineEdit {
+        header: TextField {
             id: countrySearchBox
-            Layout.fillWidth: true
-            showMagnifyIcon: true
+            width: ListView.view ? ListView.view.width : 0
             placeholderText: qsTr("Search Country")
         }
-
-        ListView {
-            id: listView
-            smooth: true
-            cacheBuffer: 300
-            snapMode: ListView.SnapToItem
-            clip: true
-            model: proxyModel
-            delegate: listViewDelegate
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-        }
-
-    } //end of column layout
+    }
 
     Component {
         id: listViewDelegate
 
-        Rectangle {
-            id: countryFrame
+        SwipeDelegate {
+            id: countryItem
+            required property string countryCode
+            required property string countryName
+            required property string countryPrefix
+            width: ListView.view.width
             height: 60
-            width: parent.width
 
-            Line {
-                id: horizontalLine
-                width: countryFrame.width - 20 //margins 10 each left and right
-                anchors.bottom: countryFrame.bottom
-                anchors.centerIn: countryFrame
-                opacity: 0.5
-            }
+            onClicked: root.countrySelected()
 
-            Rectangle {
-                id: countryBox
-                width: parent.width
-                height: 40
-                anchors.centerIn: countryFrame
+            contentItem: RowLayout {
+                spacing: 8
 
                 Rectangle {
                     id: countryFlagBorder
@@ -96,39 +90,30 @@ Page {
                     height: 41
                     border.color: "#aaaaaa"
                     border.width: 1
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left
-                    anchors.leftMargin: 20
 
                     Image {
                         id: countryFlag
-                        width: 40
-                        height: 24
-                        source: "image://countryFlags/" + countryCode //from model
-                        anchors.centerIn: parent
+                        anchors.fill: parent
+                        fillMode: Image.Pad
+                        horizontalAlignment: Image.AlignHCenter
+                        verticalAlignment: Image.AlignVCenter
+                        source: "image://countryFlags/" + countryCode
+                        sourceSize: Qt.size(40, 24)
                     }
                 }
 
-                RisipButton {
-                    id: countryNameButton
+                Label {
+                    id: countryNameLabel
                     text: countryName //from model
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: countryFlagBorder.right
-                    anchors.leftMargin: 20
-                    border.width: 0
-
-                    onClicked: { root.countrySelected(); }
+                    Layout.fillWidth: true
+                    leftPadding: 12
                 }
 
                 Label {
                     id: prefixLabel
-                    text: "(+" + countryPrefix + ")" //from model
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: countryNameButton.right
-                    anchors.leftMargin: 4
+                    text: qsTr("(+%1)").arg(countryPrefix) //from model
                 }
             }
         }
-
-    }//end of component delegate
+    } //end of component delegate
 }

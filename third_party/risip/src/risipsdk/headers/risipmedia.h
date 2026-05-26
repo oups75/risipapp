@@ -34,6 +34,7 @@ class RisipEndpoint;
 class RISIP_VOIPSDK_EXPORT RisipMedia : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     Q_PROPERTY(RisipEndpoint * sipEndpoint READ sipEndpoint WRITE setSipEndpoint NOTIFY sipEndpointChanged)
     Q_PROPERTY(RisipCall * activeCall READ activeCall NOTIFY activeCallChanged)

@@ -29,8 +29,12 @@ namespace risip {
 class RISIP_VOIPSDK_EXPORT RisipApplicationSettings : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
 
 public:
+    static RisipApplicationSettings *create(QQmlEngine *, QJSEngine *) { return instance(); }
+
 
     enum Platform {
         iOS,
@@ -63,16 +67,6 @@ public:
 
     static RisipApplicationSettings *instance();
     ~RisipApplicationSettings();
-
-    QString organizationName() const;
-    void setOrganizationName(QString orgName);
-
-    QString applicationName() const;
-    void setApplicationName(QString name);
-
-    QString organizationDomain() const;
-    void setOrganizationDomain(QString name);
-
     int platform() const;
     bool firstRun() const;
 

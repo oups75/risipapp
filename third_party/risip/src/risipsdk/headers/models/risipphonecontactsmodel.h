@@ -30,6 +30,7 @@ class RisipPhoneContact;
 class RISIP_VOIPSDK_EXPORT RisipPhoneContactsModel : public QAbstractListModel
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     enum RisipPhoneContactDataRole {
         ContactId = Qt::UserRole + 1,

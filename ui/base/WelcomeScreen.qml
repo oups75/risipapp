@@ -17,9 +17,10 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import QtQuick.Layouts
 
 import "risipcomponents"
 
@@ -28,74 +29,83 @@ Page {
 
     Material.theme: Material.Light
     Material.background: "#FFFFFF"
-    Material.accent: "#db0000" //"#DB5AB9"
+    Material.accent: "#db0000"
     Material.foreground: "#000000"
     Material.primary: "#FFFFFF"
 
     signal enterClicked
 
-    SwipeView {
-        id: swipeView
-        height: parent.height *0.80
-        anchors.right: parent.right
-        anchors.left: parent.left
-        anchors.top: parent.top
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 0
 
-        Rectangle {
-            id: page1
+        SwipeView {
+            id: swipeView
+            objectName: "swipeView"
+            Layout.fillWidth: true
+            Layout.preferredHeight: root.height * 0.80
 
-            Image {
-                id: image1
-                fillMode: Image.PreserveAspectCrop
-                anchors.fill: parent
-                source: "qrc:/images/businessman-calling-phone.jpg"
+            Item {
+                id: page1
+
+                Image {
+                    id: image1
+                    fillMode: Image.PreserveAspectCrop
+                    anchors.fill: parent
+                    source: "qrc:/images/businessman-calling-phone.jpg"
+                    sourceSize: Qt.size(parent.width, parent.height)
+                }
+            }
+
+            Item {
+                id: page2
+
+                Image {
+                    id: image2
+                    fillMode: Image.PreserveAspectCrop
+                    anchors.fill: parent
+                    source: "qrc:/images/multiscreen.png"
+                    sourceSize: Qt.size(parent.width, parent.height)
+                }
+            }
+
+            Rectangle {
+                id: page3
+
+                color: "#ffffff"
+
+                Image {
+                    id: image3
+                    fillMode: Image.PreserveAspectCrop
+                    anchors.fill: parent
+                    source: "qrc:/images/calling.jpeg"
+                    sourceSize: Qt.size(parent.width, parent.height)
+                }
             }
         }
 
-        Rectangle {
-            id: page2
+        Item { Layout.fillHeight: true }
 
-            Image {
-                id: image2
-                fillMode: Image.PreserveAspectCrop
-                anchors.fill: parent
-                source: "qrc:/images/multiscreen.png"
-            }
+        PageIndicator {
+            id: pageIndicator
+            objectName: "pageIndicator"
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 10
+            currentIndex: swipeView.currentIndex
+            spacing: 15
+            count: swipeView.count
+            interactive: true
         }
 
-        Rectangle {
-            id: page3
+        Item { Layout.fillHeight: true }
 
-            color: "#ffffff"
-
-            Image {
-                id: image3
-                fillMode: Image.PreserveAspectCrop
-                anchors.fill: parent
-                source: "qrc:/images/calling.jpeg"
-            }
+        RisipButton {
+            id: enterButton
+            objectName: "enterButton"
+            text: qsTr("Let's start")
+            Layout.alignment: Qt.AlignHCenter
+            Layout.bottomMargin: 50
+            onClicked: root.enterClicked()
         }
-    }
-
-    PageIndicator {
-        id: pageIndicator
-        anchors.topMargin: 10
-        anchors.top: swipeView.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-        currentIndex: swipeView.currentIndex
-        spacing: 15
-        count: 3
-        interactive: true
-    }
-
-    RisipButton {
-        id: enterButton
-        text: qsTr("Let's start")
-
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottomMargin: 50
-        anchors.bottom: parent.bottom
-
-        onClicked: { root.enterClicked(); }
     }
 }

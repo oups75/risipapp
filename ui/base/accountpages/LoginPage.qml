@@ -16,53 +16,103 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
-import QtQuick 2.7
-import QtQuick.Controls.Material 2.1
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import QtQuick.Layouts
 
 import Risip 1.0
+import "../risipcomponents"
 
-LoginPageForm {
+Page {
     id: root
 
     Material.theme: Material.Light
     Material.background: "#FFFFFF"
-    Material.accent: "#db0000" //"#DB5AB9"
+    Material.accent: "#db0000"
     Material.foreground: "#000000"
     Material.primary: "#FFFFFF"
-
-    sipAccountsCombobox.model: Risip.allAccountsModel
 
     property RisipAccount sipAccount: Risip.defaultAccount
     signal signedIn
 
-    sipAccountsCombobox.onActivated: {
-        sipAccount = Risip.accountForUri(sipAccountsCombobox.currentText)
-        uernameInput.text = sipAccount.configuration.userName
-        passwordInput.text = sipAccount.configuration.password
+    StackView {
+        id: stackView
+        anchors.fill: parent
+        initialItem: loginForm
 
-        Risip.setDefaultAccount(sipAccount.configuration.uri)
+        Pane {
+            id: loginForm
+            leftPadding: root.width * 0.10
+            rightPadding: root.width * 0.10
+
+            contentItem: ColumnLayout {
+                id: inputLayout
+                spacing: 10
+
+                Item { Layout.fillHeight: true }
+
+                ComboBox {
+                    id: sipAccountsCombobox
+                    textRole: "accountUri"
+                    model: Risip.allAccountsModel
+                    Layout.fillWidth: true
+                    onActivated: {
+                        sipAccount = Risip.accountForUri(currentText)
+                        uernameInput.text = sipAccount.configuration.userName
+                        passwordInput.text = sipAccount.configuration.password
+                        Risip.setDefaultAccount(sipAccount.configuration.uri)
+                    }
+                }
+
+                TextField {
+                    id: uernameInput
+                    objectName: "usernameInput"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 40
+                    placeholderText: qsTr("Username")
+                }
+
+                TextField {
+                    id: passwordInput
+                    objectName: "passwordInput"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 40
+                    echoMode: TextInput.Password
+                    placeholderText: qsTr("Password")
+                }
+
+                RisipButton {
+                    id: loginButton
+                    objectName: "loginButton"
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 20
+                    width: 80
+                    text: qsTr("Sign in")
+                    onClicked: sipAccount.login()
+                }
+
+                Item { Layout.fillHeight: true }
+
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.bottomMargin: 20
+                    spacing: 15
+
+                    RisipButton {
+                        id: allSipAccountsButton
+                        text: qsTr("All SIP Accounts")
+                        onClicked: stackView.push(sipAccountsComp)
+                    }
+                }
+            }
+        }
     }
 
-    allSipAccountsButton.onClicked: {
-        sipAccountsPageLoader.active = true
-        stackView.push(sipAccountsPageLoader.item)
-    }
-
-    loginButton.onClicked: {
-        sipAccount.login()
-    }
-
-    Loader {
-        id: sipAccountsPageLoader
-        source: "qrc:/ui/base/accountpages/SipAccountsPage.qml"
-        active: false
-    }
-
-    Connections {
-        target: sipAccountsPageLoader.item
-        function onCancelClicked() {
-            stackView.pop()
-            sipAccountsPageLoader.active = false
+    Component {
+        id: sipAccountsComp
+        SipAccountsPage {
+            onCancelClicked: stackView.pop()
         }
     }
 }

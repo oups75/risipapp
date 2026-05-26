@@ -16,8 +16,17 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
+import QtQuick
+import QtQuick.Controls
 
-import QtQuick 2.7
+Page {
+    id: root
 
-TechnicalProblemPageForm {
+    Label {
+        anchors.fill: parent
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        text: qsTr("ERROR")
+        font.pixelSize: 12
+    }
 }

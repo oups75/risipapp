@@ -17,9 +17,9 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import "../risipcomponents"
 
@@ -38,24 +38,19 @@ GenericSettingsPage {
     Component {
         id: listViewDelegate
 
-        Rectangle {
-            id: countryFrame
+        SwipeDelegate {
+            id: countryItem
+            required property string countryCode
+            required property string countryName
+            required property string countryPrefix
+            required property string countryRate
+            width: ListView.view.width
             height: 60
-            width: parent.width
 
-            Line {
-                id: horizontalLine
-                width: countryFrame.width - 20 //margins 10 each left and right
-                anchors.bottom: countryFrame.bottom
-                anchors.centerIn: countryFrame
-                opacity: 0.5
-            }
+            onClicked: countryListPage.countrySelected()
 
-            Rectangle {
-                id: countryBox
-                width: parent.width
-                height: 40
-                anchors.centerIn: countryFrame
+            contentItem: RowLayout {
+                spacing: 8
 
                 Rectangle {
                     id: countryFlagBorder
@@ -63,47 +58,36 @@ GenericSettingsPage {
                     height: 41
                     border.color: "#aaaaaa"
                     border.width: 1
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left
-                    anchors.leftMargin: 20
 
                     Image {
                         id: countryFlag
-                        width: 40
-                        height: 24
-                        source: "image://countryFlags/" + countryCode //from model
-                        anchors.centerIn: parent
+                        anchors.fill: parent
+                        fillMode: Image.Pad
+                        horizontalAlignment: Image.AlignHCenter
+                        verticalAlignment: Image.AlignVCenter
+                        source: "image://countryFlags/" + countryCode
+                        sourceSize: Qt.size(40, 24)
                     }
                 }
 
-                RisipButton {
-                    id: countryNameButton
+                Label {
+                    id: countryNameLabel
                     text: countryName //from model
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: countryFlagBorder.right
-                    anchors.leftMargin: 20
-                    border.width: 0
-
-                    onClicked: { root.countrySelected(); }
+                    Layout.fillWidth: true
+                    leftPadding: 12
                 }
 
                 Label {
                     id: prefixLabel
-                    text: "(+" + countryPrefix + ")" //from model
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: countryNameButton.right
-                    anchors.leftMargin: 4
+                    text: qsTr("(+%1)").arg(countryPrefix) //from model
                 }
 
                 Label {
                     id: rateLabel
                     text: countryRate //from model
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: prefixLabel.right
-                    anchors.leftMargin: 10
+                    leftPadding: 10
                 }
             }
         }
-
-    }//end of component delegate
+    } //end of component delegate
 }

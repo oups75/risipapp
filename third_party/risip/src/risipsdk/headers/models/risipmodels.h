@@ -28,6 +28,7 @@ namespace risip {
 class RISIP_VOIPSDK_EXPORT RisipBuddiesModel: public RisipAbstractBuddyModel
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     explicit RisipBuddiesModel(QObject *parent = NULL);
     ~RisipBuddiesModel();
@@ -36,6 +37,7 @@ public:
 class RISIP_VOIPSDK_EXPORT RisipContactHistoryModel: public RisipAbstractBuddyModel
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
     explicit RisipContactHistoryModel(QObject *parent = NULL);
     ~RisipContactHistoryModel();

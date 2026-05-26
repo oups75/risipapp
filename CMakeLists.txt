@@ -19,6 +19,7 @@ add_subdirectory(third_party/risip ${CMAKE_BINARY_DIR}/risip-build)
 # Application executable
 add_executable(RisipApp
     src/main.cpp
+    src/risip_plugin_imports.cpp
     qml.qrc
     # images.qrc # MISSING: images not in repo (optional for prototype)
 )
@@ -30,6 +31,7 @@ target_link_libraries(RisipApp PRIVATE
     Qt6::Quick
     Qt6::QuickControls2
     risipsdk
+    risipsdkplugin
     $<TARGET_NAME_IF_EXISTS:Qt6::Core5Compat>
 )
 
@@ -42,6 +44,11 @@ if(ANDROID)
 endif()
 
 # Set output directory
+qt_import_qml_plugins(RisipApp)
+
 set_target_properties(RisipApp PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
+
+enable_testing()
+add_subdirectory(tests/qml)

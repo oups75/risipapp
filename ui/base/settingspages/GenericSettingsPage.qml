@@ -1,4 +1,4 @@
-import QtQuick 2.7
+import QtQuick
 /***********************************************************************************
 **    Copyright (C) 2016  Petref Saraci
 **
@@ -18,8 +18,8 @@ import QtQuick 2.7
 **
 ************************************************************************************/
 
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import "../risipcomponents"
 
@@ -38,26 +38,18 @@ Page {
             color: "#ffffff"
         }
 
-        Arrow {
-            id: backIcon
-            orientation: "left"
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-        }
+        RowLayout {
+            anchors.fill: parent
+            spacing: 2
 
-        ToolButton {
-            id: toolButton
-            text: qsTr("Settings")
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: backIcon.right
-            anchors.leftMargin: 2
-
-            background: Rectangle {
-                color: "#ffffff"
+            Arrow { id: backIcon; orientation: "left"; Layout.leftMargin: 10 }
+            ToolButton {
+                id: toolButton
+                text: qsTr("Settings")
+                background: Rectangle { color: "#ffffff" }
+                onClicked: root.backClicked()
             }
-
-            onClicked: { root.backClicked(); }
+            Item { Layout.fillWidth: true }
         }
 
     }

@@ -17,10 +17,10 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
-
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+//TODO this elemnet comletely out of project replace by customized ItemDelegate
 Rectangle {
     id: root
     color: "#ffffff"

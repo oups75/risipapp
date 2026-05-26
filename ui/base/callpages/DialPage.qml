@@ -1,7 +1,7 @@
 /***********************************************************************************
 **    Copyright (C) 2016  Petref Saraci
 **    http://risip.io
-
+**
 **    This program is free software: you can redistribute it and/or modify
 **    it under the terms of the GNU General Public License as published by
 **    the Free Software Foundation, either version 3 of the License, or
@@ -17,14 +17,63 @@
 **    A copy of the license can be found also here <http://www.gnu.org/licenses/>.
 **
 ************************************************************************************/
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
-import QtQuick 2.7
 import Risip 1.0
+import "../risipcomponents"
 
-DialPageForm {
+Page {
     id: dialPage
 
-    callButton.onClicked: {
-        RisipCallManager.callSIPContact(contactInput.text);
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        Item { Layout.fillHeight: true }
+
+        TextField {
+            id: contactInput
+            objectName: "contactInput"
+            Layout.fillWidth: true
+            Layout.preferredHeight: 40
+            Layout.bottomMargin: 40
+            placeholderText: qsTr("Enter Name or Number")
+            font.pointSize: 32
+        }
+
+        GridLayout {
+            id: phoneNumbersLayout
+            objectName: "phoneNumbersLayout"
+            Layout.alignment: Qt.AlignHCenter
+            columns: 3
+            rows: 4
+            rowSpacing: 25
+            columnSpacing: 60
+
+            Repeater {
+                model: ["1","2","3","4","5","6","7","8","9","*","0","#"]
+                delegate: ToolButton {
+                    required property string modelData
+                    text: modelData
+                    font.bold: true
+                    font.pointSize: 40
+                    onClicked: contactInput.text += modelData
+                }
+            }
+        }
+
+        Item { Layout.fillHeight: true }
+
+        RisipButton {
+            id: callButton
+            objectName: "callButton"
+            Layout.alignment: Qt.AlignHCenter
+            text: qsTr("Call")
+            onClicked: RisipCallManager.callSIPContact(contactInput.text)
+        }
+
+        Item { Layout.preferredHeight: 30 }
     }
 }

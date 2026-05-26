@@ -17,9 +17,9 @@
 **
 ************************************************************************************/
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import "../risipcomponents"
 import Risip 1.0
@@ -27,14 +27,11 @@ import Risip 1.0
 Page {
     id: root
 
+    topPadding: 20
+
     StackView {
         id: stackView
-        anchors.right: parent.right
-        anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.topMargin: 20
-
+        anchors.fill: parent
         initialItem: settingListView
     }
 
@@ -57,15 +54,15 @@ Page {
     //menu display delegate within the list
     Component {
         id: settingsListDelegate
-        Item {
-            anchors.right: parent.right
-            anchors.rightMargin: 10
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            height: 30
 
-            RowLayout {
-                anchors.fill: parent
+        SwipeDelegate {
+            id: settingsItem
+            required property string settingsName
+            required property int index
+            width: ListView.view.width
+            height: 50
+
+            contentItem: RowLayout {
                 Label { text: settingsName }
 
                 Arrow {
@@ -76,37 +73,17 @@ Page {
                 }
             }
 
-            MouseArea {
-                anchors.fill: parent;
-                onClicked: {
-                    settingListView.currentIndex = index;
-                    switch(index) {
-                    case 0: //Profile
-                        profileSettingsPageLoader.active = true;
-                        stackView.push(profileSettingsPageLoader.item)
-                        break;
-                    case 1: //Balance
-                        balanceSettingsPageLoader.active = true;
-                        stackView.push(balanceSettingsPageLoader.item);
-                        break;
-                    case 2: //Rates
-                        countryRatesPageLoader.active = true;
-                        stackView.push(countryRatesPageLoader);
-                        break;
-                    case 3: //Earn Credits
-                        break;
-                    case 4: //Languages
-                        languageSettingsPageLoader.active = true;
-                        stackView.push(languageSettingsPageLoader.item);
-                        break;
-                    case 5: //Help
-                        break;
-                    case 6: //About
-                        break;
-                    case 7: //Sign out
-                        Risip.defaultAccount.logout();
-                        break;
-                    }
+            onClicked: {
+                settingListView.currentIndex = index;
+                switch (index) {
+                case 0: stackView.push(profileComp);      break; //Profile
+                case 1: stackView.push(balanceComp);      break; //Balance
+                case 2: stackView.push(countryRatesComp); break; //Rates
+                case 3: break; //Earn Credits
+                case 4: stackView.push(languageComp);     break; //Languages
+                case 5: break; //Help
+                case 6: break; //About
+                case 7: Risip.defaultAccount.logout();    break; //Sign out
                 }
             }
         }
@@ -115,105 +92,29 @@ Page {
     //"a section" delegate to just display a black horizontal line
     Component {
         id: settingsCategoryDelegate
-        Item {
+        Rectangle {
             width: settingListView.width
-            height: 3
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                width: settingListView.width
-                height: 1
-                color: "#000000"
-            }
+            height: 1
+            color: "#000000"
         }
     }
 
-    Loader {
-        id: profileSettingsPageLoader
-        source: "qrc:/ui/base/settingspages/ProfileSettingsPage.qml"
-        active: false
-    }
-
-    Loader {
-        id: balanceSettingsPageLoader
-        source: "qrc:/ui/base/settingspages/BalanceSettingsPage.qml"
-        active: false
-    }
-
-    Loader {
-        id: languageSettingsPageLoader
-        source: "qrc:/ui/base/settingspages/LanguageSettingsPage.qml"
-        active: false
-    }
-
-    Loader {
-        id: countryRatesPageLoader
-        source: "qrc:/ui/base/settingspages/CountryRatesPage.qml"
-        active: false
-    }
-
-    Connections {
-        target: profileSettingsPageLoader.item
-        function onBackClicked() { stackView.pop(); profileSettingsPageLoader.active = false; }
-    }
-
-    Connections {
-        target: balanceSettingsPageLoader.item
-        function onBackClicked() { stackView.pop(); balanceSettingsPageLoader.active = false; }
-    }
-
-    Connections {
-        target: languageSettingsPageLoader.item
-        function onBackClicked() { stackView.pop(); languageSettingsPageLoader.active = false; }
-    }
-
-    Connections {
-        target: countryRatesPageLoader.item
-        function onBackClicked() { stackView.pop(); countryRatesPageLoader.active = false; }
-    }
+    Component { id: profileComp;      ProfileSettingsPage  { onBackClicked: stackView.pop() } }
+    Component { id: balanceComp;      BalanceSettingsPage  { onBackClicked: stackView.pop() } }
+    Component { id: languageComp;     LanguageSettingsPage { onBackClicked: stackView.pop() } }
+    Component { id: countryRatesComp; CountryRatesPage     { onBackClicked: stackView.pop() } }
 
     //menu model - just simple menu text items
     ListModel {
         id: settingsListModel
 
-        ListElement {
-            settingsName: qsTr("Profile")
-            category: "Account"
-        }
-
-        ListElement {
-            settingsName: qsTr("Balance")
-            category: "Account"
-        }
-
-        ListElement {
-            settingsName: qsTr("Rates")
-            category: "Account"
-        }
-
-        ListElement {
-            settingsName: qsTr("Earn Credits")
-            category: "Account"
-        }
-
-        ListElement {
-            settingsName: qsTr("Languages")
-            category: "Settings"
-        }
-
-        ListElement {
-            settingsName: qsTr("Help")
-            category: "Settings"
-        }
-
-        ListElement {
-            settingsName: qsTr("About")
-            category: "Settings"
-        }
-
-        ListElement {
-            category: "Misc"
-            settingsName: qsTr("Sign out")
-        }
+        ListElement { settingsName: qsTr("Profile");      category: "Account" }
+        ListElement { settingsName: qsTr("Balance");      category: "Account" }
+        ListElement { settingsName: qsTr("Rates");        category: "Account" }
+        ListElement { settingsName: qsTr("Earn Credits"); category: "Account" }
+        ListElement { settingsName: qsTr("Languages");    category: "Settings" }
+        ListElement { settingsName: qsTr("Help");         category: "Settings" }
+        ListElement { settingsName: qsTr("About");        category: "Settings" }
+        ListElement { category: "Misc"; settingsName: qsTr("Sign out") }
     }
 }

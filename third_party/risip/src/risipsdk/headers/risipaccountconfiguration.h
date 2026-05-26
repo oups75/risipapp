@@ -33,6 +33,7 @@ class RisipAccount;
 class RISIP_VOIPSDK_EXPORT RisipAccountConfiguration : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 public:
 
     enum Codecs {
@@ -141,7 +142,7 @@ Q_SIGNALS:
     void schemeChanged(const QString &scheme);
     void serverAddressChanged(const QString &serverAddress);
     void proxyServerChanged(const QString &proxy);
-    void proxyPortChanged(int &port);
+    void proxyPortChanged(int port);
     void transportIdChanged(int transportId);
     void networkProtocolChanged(int protocol);
     void localPortChanged(int port);
