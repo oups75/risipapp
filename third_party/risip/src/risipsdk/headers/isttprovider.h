@@ -11,7 +11,7 @@ class RISIP_VOIPSDK_EXPORT ISttProvider : public QObject
     Q_OBJECT
 public:
     explicit ISttProvider(QObject *parent = nullptr) : QObject(parent) {}
-    virtual ~ISttProvider() = default;
+    virtual ~ISttProvider();
 
     virtual void startListening() = 0;
     virtual void stopListening() = 0;

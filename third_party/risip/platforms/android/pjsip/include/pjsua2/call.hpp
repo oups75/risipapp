@@ -1,4 +1,3 @@
-/* $Id: call.hpp 5923 2018-12-13 06:57:23Z nanang $ */
 /*
  * Copyright (C) 2012-2013 Teluu Inc. (http://www.teluu.com)
  *
@@ -84,8 +83,8 @@ public:
  */
 struct LossType
 {
-    unsigned        burst;	/**< Burst/sequential packet lost detected  */
-    unsigned        random;	/**< Random packet lost detected.	    */
+    unsigned        burst;      /**< Burst/sequential packet lost detected  */
+    unsigned        random;     /**< Random packet lost detected.           */
 };
 
 /**
@@ -93,20 +92,20 @@ struct LossType
  */
 struct RtcpStreamStat
 {
-    TimeVal	    update;	/**< Time of last update.		    */
-    unsigned	    updateCount;/**< Number of updates (to calculate avg)   */
-    unsigned	    pkt;	/**< Total number of packets		    */
-    unsigned	    bytes;	/**< Total number of payload/bytes	    */
-    unsigned	    discard;	/**< Total number of discarded packets.	    */
-    unsigned	    loss;	/**< Total number of packets lost	    */
-    unsigned	    reorder;	/**< Total number of out of order packets   */
-    unsigned	    dup;	/**< Total number of duplicates packets	    */
+    TimeVal         update;     /**< Time of last update.                   */
+    unsigned        updateCount;/**< Number of updates (to calculate avg)   */
+    unsigned        pkt;        /**< Total number of packets                */
+    unsigned        bytes;      /**< Total number of payload/bytes          */
+    unsigned        discard;    /**< Total number of discarded packets.     */
+    unsigned        loss;       /**< Total number of packets lost           */
+    unsigned        reorder;    /**< Total number of out of order packets   */
+    unsigned        dup;        /**< Total number of duplicates packets     */
     
-    MathStat        lossPeriodUsec; /**< Loss period statistics 	    */
+    MathStat        lossPeriodUsec; /**< Loss period statistics             */
 
     LossType        lossType;   /**< Types of loss detected.                */
     
-    MathStat        jitterUsec;	/**< Jitter statistics                      */
+    MathStat        jitterUsec; /**< Jitter statistics                      */
     
 public:
     /**
@@ -120,13 +119,13 @@ public:
  */
 struct RtcpSdes
 {
-    string	cname;		/**< RTCP SDES type CNAME.	*/
-    string	name;		/**< RTCP SDES type NAME.	*/
-    string	email;		/**< RTCP SDES type EMAIL.	*/
-    string	phone;		/**< RTCP SDES type PHONE.	*/
-    string	loc;		/**< RTCP SDES type LOC.	*/
-    string	tool;		/**< RTCP SDES type TOOL.	*/
-    string	note;		/**< RTCP SDES type NOTE.	*/
+    string      cname;          /**< RTCP SDES type CNAME.      */
+    string      name;           /**< RTCP SDES type NAME.       */
+    string      email;          /**< RTCP SDES type EMAIL.      */
+    string      phone;          /**< RTCP SDES type PHONE.      */
+    string      loc;            /**< RTCP SDES type LOC.        */
+    string      tool;           /**< RTCP SDES type TOOL.       */
+    string      note;           /**< RTCP SDES type NOTE.       */
 
 public:
     /**
@@ -140,15 +139,15 @@ public:
  */
 struct RtcpStat
 {
-    TimeVal		start;          /**< Time when session was created  */
+    TimeVal             start;          /**< Time when session was created  */
     
-    RtcpStreamStat      txStat;         /**< Encoder stream statistics.	    */
-    RtcpStreamStat      rxStat;         /**< Decoder stream statistics.	    */
+    RtcpStreamStat      txStat;         /**< Encoder stream statistics.     */
+    RtcpStreamStat      rxStat;         /**< Decoder stream statistics.     */
     
     MathStat            rttUsec;        /**< Round trip delay statistic.    */
     
-    pj_uint32_t		rtpTxLastTs;    /**< Last TX RTP timestamp.         */
-    pj_uint16_t		rtpTxLastSeq;   /**< Last TX RTP sequence.          */
+    pj_uint32_t         rtpTxLastTs;    /**< Last TX RTP timestamp.         */
+    pj_uint16_t         rtpTxLastSeq;   /**< Last TX RTP sequence.          */
 
     MathStat            rxIpdvUsec;     /**< Statistics of IP packet delay
                                              variation in receiving
@@ -162,7 +161,7 @@ struct RtcpStat
                                              PJMEDIA_RTCP_STAT_HAS_RAW_JITTER
                                              is set to non-zero.            */
     
-    RtcpSdes            peerSdes;       /**< Peer SDES.			    */
+    RtcpSdes            peerSdes;       /**< Peer SDES.                     */
 
 public:
     /**
@@ -177,24 +176,24 @@ public:
 struct JbufState
 {
     /* Setting */
-    unsigned	frameSize;	    /**< Individual frame size, in bytes.   */
-    unsigned	minPrefetch;	    /**< Minimum allowed prefetch, in frms. */
-    unsigned	maxPrefetch;	    /**< Maximum allowed prefetch, in frms. */
+    unsigned    frameSize;          /**< Individual frame size, in bytes.   */
+    unsigned    minPrefetch;        /**< Minimum allowed prefetch, in frms. */
+    unsigned    maxPrefetch;        /**< Maximum allowed prefetch, in frms. */
     
     /* Status */
-    unsigned	burst;		    /**< Current burst level, in frames	    */
-    unsigned	prefetch;	    /**< Current prefetch value, in frames  */
-    unsigned	size;		    /**< Current buffer size, in frames.    */
+    unsigned    burst;              /**< Current burst level, in frames     */
+    unsigned    prefetch;           /**< Current prefetch value, in frames  */
+    unsigned    size;               /**< Current buffer size, in frames.    */
     
     /* Statistic */
-    unsigned	avgDelayMsec;	    /**< Average delay, in ms.		    */
-    unsigned	minDelayMsec;	    /**< Minimum delay, in ms.		    */
-    unsigned	maxDelayMsec;	    /**< Maximum delay, in ms.		    */
-    unsigned	devDelayMsec;	    /**< Standard deviation of delay, in ms.*/
-    unsigned	avgBurst;	    /**< Average burst, in frames.	    */
-    unsigned	lost;		    /**< Number of lost frames.		    */
-    unsigned	discard;	    /**< Number of discarded frames.	    */
-    unsigned	empty;		    /**< Number of empty on GET events.	    */
+    unsigned    avgDelayMsec;       /**< Average delay, in ms.              */
+    unsigned    minDelayMsec;       /**< Minimum delay, in ms.              */
+    unsigned    maxDelayMsec;       /**< Maximum delay, in ms.              */
+    unsigned    devDelayMsec;       /**< Standard deviation of delay, in ms.*/
+    unsigned    avgBurst;           /**< Average burst, in frames.          */
+    unsigned    lost;               /**< Number of lost frames.             */
+    unsigned    discard;            /**< Number of discarded frames.        */
+    unsigned    empty;              /**< Number of empty on GET events.     */
     
 public:
     /**
@@ -270,6 +269,10 @@ public:
 
 //////////////////////////////////////////////////////////////////////////////
 
+/** Array of media direction */
+typedef IntVector MediaDirVector;
+
+
 /**
  * Call settings.
  */
@@ -280,7 +283,7 @@ struct CallSetting
      *
      * Default: PJSUA_CALL_INCLUDE_DISABLED_MEDIA
      */
-    unsigned	    flag;
+    unsigned        flag;
     
     /**
      * This flag controls what methods to request keyframe are allowed on
@@ -289,7 +292,7 @@ struct CallSetting
      * Default: PJSUA_VID_REQ_KEYFRAME_SIP_INFO |
      *          PJSUA_VID_REQ_KEYFRAME_RTCP_PLI
      */
-    unsigned	    reqKeyframeMethod;
+    unsigned        reqKeyframeMethod;
     
     /**
      * Number of simultaneous active audio streams for this call. Setting
@@ -306,12 +309,36 @@ struct CallSetting
      * Default: 1 (if video feature is enabled, otherwise it is zero)
      */
     unsigned        videoCount;
+
+    /**
+     * Media direction. This setting will only be used if the flag
+     * PJSUA_CALL_SET_MEDIA_DIR is set, and it will persist for subsequent
+     * offers or answers.
+     * For example, a media that is set as PJMEDIA_DIR_ENCODING can only
+     * mark the stream in the SDP as sendonly or inactive, but will not
+     * become sendrecv in subsequent offers and answers.
+     * Application can update the media direction in any API or callback
+     * that accepts CallSetting as a parameter, such as via
+     * Call::reinvite/update() or in onCallRxOffer/Reinvite()
+     * callback.
+     *
+     * The index of the media dir will correspond to the provisional media
+     * in CallInfo.provMedia.
+     * For offers that involve adding new medias (such as initial offer),
+     * the index will correspond to all new audio media first, then video.
+     * For example, for a new call with 2 audios and 1 video, mediaDir[0]
+     * and mediaDir[1] will be for the audios, and mediaDir[2] video.
+     *
+     * Default: empty vector
+     */
+    MediaDirVector mediaDir;
+
     
 public:
     /**
      * Default constructor initializes with empty or default values.
      */
-    CallSetting(pj_bool_t useDefaultValues = false);
+    CallSetting(bool useDefaultValues = false);
 
     /**
      * Check if the settings are set with empty values.
@@ -333,6 +360,11 @@ public:
 
 /**
  * Call media information.
+ *
+ * Application can query conference bridge port of this media using
+ * Call::getAudioMedia() if the media type is audio,
+ * or Call::getEncodingVideoMedia() / Call::getDecodingVideoMedia()
+ * if the media type is video.
  */
 struct CallMediaInfo
 {
@@ -357,6 +389,9 @@ struct CallMediaInfo
     pjsua_call_media_status status;
     
     /**
+     * Warning: this is deprecated, application can query conference bridge
+     * port of this media using Call::getAudioMedia().
+     *
      * The conference port number for the call. Only valid if the media type
      * is audio.
      */
@@ -366,15 +401,15 @@ struct CallMediaInfo
      * The window id for incoming video, if any, or
      * PJSUA_INVALID_ID. Only valid if the media type is video.
      */
-    pjsua_vid_win_id	    videoIncomingWindowId;
+    pjsua_vid_win_id        videoIncomingWindowId;
     
     /**
      * The video window instance for incoming video. Only valid if
      * videoIncomingWindowId is not PJSUA_INVALID_ID and
      * the media type is video.
      */
-    VideoWindow	    	    videoWindow;
-    
+    VideoWindow             videoWindow;
+
     /**
      * The video capture device for outgoing transmission, if any,
      * or PJMEDIA_VID_INVALID_DEV. Only valid if the media type is video.
@@ -405,42 +440,42 @@ struct CallInfo
     /**
      * Call identification.
      */
-    pjsua_call_id	id;
+    pjsua_call_id       id;
     
     /**
      * Initial call role (UAC == caller)
      */
-    pjsip_role_e	role;
+    pjsip_role_e        role;
     
     /**
      * The account ID where this call belongs.
      */
-    pjsua_acc_id	accId;
+    pjsua_acc_id        accId;
     
     /**
      * Local URI
      */
-    string		localUri;
+    string              localUri;
     
     /**
      * Local Contact
      */
-    string		localContact;
+    string              localContact;
     
     /**
      * Remote URI
      */
-    string		remoteUri;
+    string              remoteUri;
     
     /**
      * Remote contact
      */
-    string		remoteContact;
+    string              remoteContact;
     
     /**
      * Dialog Call-ID string.
      */
-    string		callIdString;
+    string              callIdString;
     
     /**
      * Call setting
@@ -450,22 +485,22 @@ struct CallInfo
     /**
      * Call state
      */
-    pjsip_inv_state	state;
+    pjsip_inv_state     state;
     
     /**
      * Text describing the state
      */
-    string		stateText;
+    string              stateText;
     
     /**
      * Last status code heard, which can be used as cause code
      */
-    pjsip_status_code	lastStatusCode;
+    pjsip_status_code   lastStatusCode;
     
     /**
      * The reason phrase describing the last status.
      */
-    string		lastReason;
+    string              lastReason;
     
     /**
      * Array of active media information.
@@ -483,29 +518,42 @@ struct CallInfo
      * Up-to-date call connected duration (zero when call is not
      * established)
      */
-    TimeVal		connectDuration;
+    TimeVal             connectDuration;
     
     /**
      * Total call duration, including set-up time
      */
-    TimeVal		totalDuration;
+    TimeVal             totalDuration;
     
     /**
      * Flag if remote was SDP offerer
      */
-    bool		remOfferer;
+    bool                remOfferer;
     
     /**
      * Number of audio streams offered by remote
      */
-    unsigned		remAudioCount;
+    unsigned            remAudioCount;
     
     /**
      * Number of video streams offered by remote
      */
-    unsigned		remVideoCount;
+    unsigned            remVideoCount;
 
 public:
+    /**
+     * Default constructor
+     */
+    CallInfo() : id(PJSUA_INVALID_ID),
+                 role(PJSIP_ROLE_UAC),
+                 accId(PJSUA_INVALID_ID),
+                 state(PJSIP_INV_STATE_NULL),
+                 lastStatusCode(PJSIP_SC_NULL),
+                 remOfferer(false),
+                 remAudioCount(0),
+                 remVideoCount(0)
+    {}
+
     /**
      * Convert from pjsip
      */
@@ -525,32 +573,42 @@ struct StreamInfo
     /**
      * Transport protocol (RTP/AVP, etc.)
      */
-    pjmedia_tp_proto	proto;
+    pjmedia_tp_proto    proto;
     
     /**
      * Media direction.
      */
-    pjmedia_dir		dir;
+    pjmedia_dir         dir;
     
     /**
      * Remote RTP address
      */
-    SocketAddress	remoteRtpAddress;
+    SocketAddress       remoteRtpAddress;
     
     /**
      * Optional remote RTCP address
      */
-    SocketAddress	remoteRtcpAddress;
+    SocketAddress       remoteRtcpAddress;
     
     /**
      * Outgoing codec payload type.
      */
-    unsigned		txPt;
+    unsigned            txPt;
     
     /**
      * Incoming codec payload type.
      */
-    unsigned		rxPt;
+    unsigned            rxPt;
+
+    /**
+     * Outgoing pt for audio telephone-events.
+     */
+    int                 audTxEventPt;
+
+    /**
+     * Incoming pt for audio telephone-events.
+     */
+    int                 audRxEventPt;
     
     /**
      * Codec name.
@@ -572,7 +630,68 @@ struct StreamInfo
      */
     VidCodecParam       vidCodecParam;
 
+    /**
+     * Jitter buffer init delay in msec.
+     */
+    int                 jbInit;
+
+    /**
+     * Jitter buffer minimum prefetch delay in msec.
+     */
+    int                 jbMinPre;
+
+    /**
+     * Jitter buffer maximum prefetch delay in msec.
+     */
+    int                 jbMaxPre;
+
+    /**
+     * Jitter buffer max delay in msec.
+     */
+    int                 jbMax;
+
+    /**
+     * Jitter buffer discard algorithm.
+     */
+    pjmedia_jb_discard_algo jbDiscardAlgo;
+
+#if defined(PJMEDIA_STREAM_ENABLE_KA) && PJMEDIA_STREAM_ENABLE_KA!=0
+    /**
+     * Stream keep-alive and NAT hole punch (see #PJMEDIA_STREAM_ENABLE_KA) is
+     * enabled?
+     */
+    bool                useKa;
+#endif
+
+    /**
+     * Disable automatic sending of RTCP SDES and BYE.
+     */
+    bool                rtcpSdesByeDisabled;
+
 public:
+    /**
+     * Default constructor
+     */
+    StreamInfo() 
+    : type(PJMEDIA_TYPE_NONE),
+      proto(PJMEDIA_TP_PROTO_NONE),
+      dir(PJMEDIA_DIR_NONE),
+      txPt(0),
+      rxPt(0),
+      audTxEventPt(0),
+      audRxEventPt(0),
+      codecClockRate(0),
+      jbInit(-1),
+      jbMinPre(-1),
+      jbMaxPre(-1),
+      jbMax(-1),
+      jbDiscardAlgo(PJMEDIA_JB_DISCARD_NONE),
+#if defined(PJMEDIA_STREAM_ENABLE_KA) && PJMEDIA_STREAM_ENABLE_KA!=0
+      useKa(false),
+#endif
+      rtcpSdesByeDisabled(false)
+    {}
+
     /**
      * Convert from pjsip
      */
@@ -587,12 +706,12 @@ struct StreamStat
     /**
      * RTCP statistic.
      */
-    RtcpStat	rtcp;
+    RtcpStat    rtcp;
     
     /**
      * Jitter buffer statistic.
      */
-    JbufState	jbuf;
+    JbufState   jbuf;
 
 public:
     /**
@@ -647,33 +766,50 @@ struct OnCallSdpCreatedParam
 };
 
 /**
+ * This structure contains parameters for Call::onStreamPreCreate()
+ * callback.
+ */
+struct OnStreamPreCreateParam
+{
+    /**
+     * Stream index in the media session, read-only.
+     */
+    unsigned    streamIdx;
+
+    /**
+     * Parameters that the stream will be created from.
+     */
+    StreamInfo streamInfo;
+};
+
+/**
  * This structure contains parameters for Call::onStreamCreated()
  * callback.
  */
 struct OnStreamCreatedParam
 {
     /**
-     * Media stream, read-only.
+     * Audio media stream, read-only.
      */
     MediaStream stream;
     
     /**
-     * Stream index in the media session, read-only.
+     * Stream index in the audio media session, read-only.
      */
     unsigned    streamIdx;
     
     /**
      * Specify if PJSUA2 should take ownership of the port returned in
-     * the pPort parameter below. If set to PJ_TRUE,
+     * the pPort parameter below. If set to true,
      * pjmedia_port_destroy() will be called on the port when it is
      * no longer needed.
      *
-     * Default: PJ_FALSE
+     * Default: false
      */
-    bool 	destroyPort;
+    bool        destroyPort;
 
     /**
-     * On input, it specifies the media port of the stream. Application
+     * On input, it specifies the audio media port of the stream. Application
      * may modify this pointer to point to different media port to be
      * registered to the conference bridge.
      */
@@ -687,12 +823,12 @@ struct OnStreamCreatedParam
 struct OnStreamDestroyedParam
 {
     /**
-     * Media stream.
+     * Audio media stream.
      */
     MediaStream stream;
     
     /**
-     * Stream index in the media session.
+     * Stream index in the audio media session.
      */
     unsigned    streamIdx;
 };
@@ -706,18 +842,68 @@ struct OnDtmfDigitParam
     /**
      * DTMF sending method.
      */
-    pjsua_dtmf_method	method;
+    pjsua_dtmf_method   method;
 
     /**
      * DTMF ASCII digit.
      */
-    string		digit;
+    string              digit;
 
     /**
-     * DTMF signal duration which might be included when sending DTMF using 
-     * SIP INFO.
+     * DTMF signal duration. If the duration is unknown, this value is set to
+     * PJSUA_UNKNOWN_DTMF_DURATION.
      */
-    unsigned		duration;
+    unsigned            duration;
+};
+
+/**
+ * This structure contains parameters for Call::onDtmfEvent()
+ * callback.
+ */
+struct OnDtmfEventParam
+{
+    /**
+     * DTMF sending method.
+     */
+    pjsua_dtmf_method   method;
+
+    /**
+     * The timestamp identifying the begin of the event. Timestamp units are
+     * expressed in milliseconds.
+     * Note that this value should only be used to compare multiple events
+     * received via the same method relatively to each other, as the time-base
+     * is randomized.
+     */
+    unsigned            timestamp;
+
+    /**
+     * DTMF ASCII digit.
+     */
+    string              digit;
+
+    /**
+     * DTMF signal duration in milliseconds. Interpretation of the duration
+     * depends on the flag PJMEDIA_STREAM_DTMF_IS_END.
+     * depends on the method.
+     * If the method is PJSUA_DTMF_METHOD_SIP_INFO, this contains the total
+     * duration of the DTMF signal or PJSUA_UNKNOWN_DTMF_DURATION if no signal
+     * duration was indicated.
+     * If the method is PJSUA_DTMF_METHOD_RFC2833, this contains the total
+     * duration of the DTMF signal received up to this point in time.
+     */
+    unsigned            duration;
+
+    /**
+     * Flags indicating additional information about the DTMF event.
+     * If PJMEDIA_STREAM_DTMF_IS_UPDATE is set, the event was already
+     * indicated earlier. The new indication contains an updated event
+     * duration.
+     * If PJMEDIA_STREAM_DTMF_IS_END is set, the event has ended and this
+     * indication contains the final event duration. Note that end
+     * indications might get lost. Hence it is not guaranteed to receive
+     * an event with PJMEDIA_STREAM_DTMF_IS_END for every event.
+     */
+    unsigned            flags;
 };
 
 /**
@@ -747,7 +933,7 @@ struct OnCallTransferRequestParam
      * New Call derived object instantiated by application when the call
      * transfer is about to be accepted.
      */
-    Call		*newCall;
+    Call                *newCall;
 };
 
 /**
@@ -793,7 +979,7 @@ struct OnCallReplaceRequestParam
     
     /**
      * Status code to be set by application. Application should only
-     * return a final status (200-699)
+     * return a final status (>= PJSIP_SC_OK (200))
      */
     pjsip_status_code   statusCode;
     
@@ -807,6 +993,11 @@ struct OnCallReplaceRequestParam
      * the call being replaced.
      */
     CallSetting         opt;
+
+    /**
+     * New Call derived object instantiated by application.
+     */
+    Call                *newCall;
 };
 
 /**
@@ -822,7 +1013,7 @@ struct OnCallReplacedParam
     /**
      * New Call derived object instantiated by application.
      */
-    Call		*newCall;
+    Call                *newCall;
 };
 
 /**
@@ -837,8 +1028,8 @@ struct OnCallRxOfferParam
     
     /**
      * Status code to be returned for answering the offer. On input,
-     * it contains status code 200. Currently, valid values are only
-     * 200 and 488.
+     * it contains status code PJSIP_SC_OK (200). Currently, valid values are only
+     * PJSIP_SC_OK (200) and PJSIP_SC_NOT_ACCEPTABLE_HERE (488).
      */
     pjsip_status_code   statusCode;
     
@@ -868,12 +1059,12 @@ struct OnCallRxReinviteParam
      * On input, it is false. Set to true if app wants to manually answer
      * the re-INVITE.
      */
-    bool		async;
+    bool                isAsync;
     
     /**
      * Status code to be returned for answering the offer. On input,
-     * it contains status code 200. Currently, valid values are only
-     * 200 and 488.
+     * it contains status code PJSIP_SC_OK (200). Currently, valid values are only
+     * PJSIP_SC_OK (200) and PJSIP_SC_NOT_ACCEPTABLE_HERE (488).
      */
     pjsip_status_code   statusCode;
     
@@ -911,9 +1102,8 @@ struct OnCallRedirectedParam
      * The event that caused this callback to be called.
      * This could be the receipt of 3xx response, or 4xx/5xx response
      * received for the INVITE sent to subsequent targets, or empty
-     * (e.type == PJSIP_EVENT_UNKNOWN)
-     * if this callback is called from within Call::processRedirect()
-     * context.
+     * (e.type == PJSIP_EVENT_UNKNOWN) if this callback is called from 
+     * within Call::processRedirect() context.
      */
     SipEvent        e;
 };
@@ -995,7 +1185,7 @@ struct OnCreateMediaTransportSrtpParam
      * The media index in the SDP for which the SRTP media transport
      * will be used.
      */
-    unsigned        		mediaIdx;
+    unsigned                    mediaIdx;
     
     /**
      * Specify whether secure media transport should be used. Application
@@ -1003,13 +1193,13 @@ struct OnCreateMediaTransportSrtpParam
      * Valid values are PJMEDIA_SRTP_DISABLED, PJMEDIA_SRTP_OPTIONAL, and
      * PJMEDIA_SRTP_MANDATORY.
      */
-    pjmedia_srtp_use		srtpUse;
+    pjmedia_srtp_use            srtpUse;
     
     /**
      * Application can modify this to specify the cryptos and keys
      * which are going to be used.
      */
-    vector<SrtpCrypto>		cryptos;
+    SrtpCryptoVector            cryptos;
 };
 
 /**
@@ -1058,7 +1248,7 @@ struct CallOpParam
     /**
      * SDP answer. Currently only used for Call::answer().
      */
-    SdpSession		sdp;
+    SdpSession          sdp;
     
 public:
     /**
@@ -1201,7 +1391,7 @@ public:
      *
      * @return              Call info.
      */
-    CallInfo getInfo() const;
+    CallInfo getInfo() const PJSUA2_THROW(Error);
     
     /**
      * Check if this call has active INVITE session and the INVITE
@@ -1235,6 +1425,9 @@ public:
     bool hasMedia() const;
     
     /**
+     * Warning: deprecated, use getAudioMedia() instead. This function is not
+     * safe in multithreaded environment.
+     *
      * Get media for the specified media index.
      *
      * @param med_idx       Media index.
@@ -1242,6 +1435,43 @@ public:
      * @return              The media or NULL if invalid or inactive.
      */
     Media *getMedia(unsigned med_idx) const;
+
+    /**
+     * Get audio media for the specified media index. If the specified media
+     * index is not audio or invalid or inactive, exception will be thrown.
+     *
+     * @param med_idx       Media index, or -1 to specify any first audio
+     *                      media registered in the conference bridge.
+     *
+     * @return              The audio media.
+     */
+    AudioMedia getAudioMedia(int med_idx) const PJSUA2_THROW(Error);
+
+    /**
+     * Get video media in encoding direction for the specified media index.
+     * If the specified media index is not video or invalid or the direction
+     * is receive only, exception will be thrown.
+     *
+     * @param med_idx       Media index, or -1 to specify any first video
+     *                      media with encoding direction registered in the
+     *                      conference bridge.
+     *
+     * @return              The video media.
+     */
+    VideoMedia getEncodingVideoMedia(int med_idx) const PJSUA2_THROW(Error);
+
+    /**
+     * Get video media in decoding direction for the specified media index.
+     * If the specified media index is not video or invalid or the direction
+     * is send only, exception will be thrown.
+     *
+     * @param med_idx       Media index, or -1 to specify any first video
+     *                      media with decoding direction registered in the
+     *                      conference bridge.
+     *
+     * @return              The video media.
+     */
+    VideoMedia getDecodingVideoMedia(int med_idx) const PJSUA2_THROW(Error);
 
     /**
      * Check if remote peer support the specified capability.
@@ -1293,14 +1523,14 @@ public:
      * which means for incoming call, this function can be called as soon as
      * call is received as long as incoming call contains SDP, and for outgoing
      * call, this function can be called only after SDP is received (normally in
-     * 200/OK response to INVITE). As a general case, application should call
-     * this function after or in \a onCallMediaState() callback.
+     * PJSIP_SC_OK (200) response to INVITE). As a general case, application
+     * should call this function after or in \a onCallMediaState() callback.
      *
      * @return              The NAT type.
      *
      * @see Endpoint::natGetType(), natTypeInSdp
      */
-    pj_stun_nat_type getRemNatType();
+    pj_stun_nat_type getRemNatType() PJSUA2_THROW(Error);
 
     /**
      * Make outgoing call to the specified URI.
@@ -1311,7 +1541,8 @@ public:
      * @param prm.txOption  Optional headers etc to be added to outgoing INVITE
      *                      request.
      */
-    void makeCall(const string &dst_uri, const CallOpParam &prm);
+    void makeCall(const string &dst_uri, const CallOpParam &prm)
+                  PJSUA2_THROW(Error);
 
     /**
      * Send response to incoming INVITE request with call setting param.
@@ -1327,7 +1558,7 @@ public:
      *    check CallSetting for its default values.
      *
      * @param prm.opt       Optional call setting.
-     * @param prm.statusCode   Status code, (100-699).
+     * @param prm.statusCode   Status code, (>= PJSIP_SC_TRYING (100)).
      * @param prm.reason    Optional reason phrase. If empty, default text
      *                      will be used.
      * @param prm.txOption  Optional list of headers etc to be added to outgoing
@@ -1335,7 +1566,7 @@ public:
      *                      be persistent in all next answers/responses for this
      *                      INVITE request.
      */
-    void answer(const CallOpParam &prm);
+    void answer(const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Hangup call by using method that is appropriate according to the
@@ -1355,7 +1586,7 @@ public:
      * @param prm.txOption  Optional list of headers etc to be added to outgoing
      *                      request/response message.
      */
-    void hangup(const CallOpParam &prm);
+    void hangup(const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Put the specified call on hold. This will send re-INVITE with the
@@ -1369,7 +1600,7 @@ public:
      * @param prm.txOption  Optional message components to be sent with
      *                      the request.
      */
-    void setHold(const CallOpParam &prm);
+    void setHold(const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Send re-INVITE.
@@ -1384,7 +1615,7 @@ public:
      * @param prm.txOption  Optional message components to be sent with
      *                      the request.
      */
-    void reinvite(const CallOpParam &prm);
+    void reinvite(const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Send UPDATE request.
@@ -1394,7 +1625,7 @@ public:
      * @param prm.txOption  Optional message components to be sent with
      *                      the request.
      */
-    void update(const CallOpParam &prm);
+    void update(const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Initiate call transfer to the specified address. This function will send
@@ -1411,7 +1642,7 @@ public:
      * @param prm.txOption  Optional message components to be sent with
      *                      the request.
      */
-    void xfer(const string &dest, const CallOpParam &prm);
+    void xfer(const string &dest, const CallOpParam &prm) PJSUA2_THROW(Error);
 
     /**
      * Initiate attended call transfer. This function will send REFER request
@@ -1429,7 +1660,7 @@ public:
      *                      the request.
      */
     void xferReplaces(const Call& dest_call,
-                      const CallOpParam &prm);
+                      const CallOpParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Accept or reject redirection response. Application MUST call this
@@ -1453,21 +1684,21 @@ public:
      *                      callback, except that the PJSIP_REDIRECT_PENDING is
      *                      not accepted here.
      */
-    void processRedirect(pjsip_redirect_op cmd);
+    void processRedirect(pjsip_redirect_op cmd) PJSUA2_THROW(Error);
 
     /**
      * Send DTMF digits to remote using RFC 2833 payload formats.
      *
      * @param digits        DTMF string digits to be sent.
      */
-    void dialDtmf(const string &digits);
+    void dialDtmf(const string &digits) PJSUA2_THROW(Error);
 
     /**
      * Send DTMF digits to remote.
      *
-     * @param param	The send DTMF parameter.
+     * @param param     The send DTMF parameter.
      */
-    void sendDtmf(const CallSendDtmfParam &param) throw (Error);
+    void sendDtmf(const CallSendDtmfParam &param) PJSUA2_THROW(Error);
     
     /**
      * Send instant messaging inside INVITE session.
@@ -1481,7 +1712,8 @@ public:
      * @param prm.userData  Optional user data, which will be given back when
      *                      the IM callback is called.
      */
-    void sendInstantMessage(const SendInstantMessageParam& prm);
+    void sendInstantMessage(const SendInstantMessageParam& prm)
+                            PJSUA2_THROW(Error);
     
     /**
      * Send IM typing indication inside INVITE session.
@@ -1492,7 +1724,7 @@ public:
      *                      outgoing request.
      */
     void sendTypingIndication(const SendTypingIndicationParam &prm)
-        ;
+         PJSUA2_THROW(Error);
     
     /**
      * Send arbitrary request with the call. This is useful for example to send
@@ -1504,7 +1736,7 @@ public:
      * @param prm.txOption  Optional message body and/or list of headers to be
      *                      included in outgoing request.
      */
-    void sendRequest(const CallSendRequestParam &prm);
+    void sendRequest(const CallSendRequestParam &prm) PJSUA2_THROW(Error);
     
     /**
      * Dump call and media statistics to string.
@@ -1514,7 +1746,7 @@ public:
      *
      * @return              Call dump and media statistics string.
      */
-    string dump(bool with_media, const string indent);
+    string dump(bool with_media, const string indent) PJSUA2_THROW(Error);
     
     /**
      * Get the media stream index of the default video stream in the call.
@@ -1552,7 +1784,39 @@ public:
      *                      (see CallVidSetStreamParam).
      */
     void vidSetStream(pjsua_call_vid_strm_op op,
-                      const CallVidSetStreamParam &param);
+                      const CallVidSetStreamParam &param) PJSUA2_THROW(Error);
+
+    /**
+     * Modify the video stream's codec parameter after the codec is opened.
+     * Note that not all codec backends support modifying parameters during
+     * runtime and only certain parameters can be changed.
+     *
+     * Currently, only Video Toolbox and OpenH264 backends support runtime
+     * adjustment of encoding bitrate (avg_bps and max_bps).
+     *
+     * @param med_idx       Video stream index.
+     * @param param         The new codec parameter.
+     *
+     * @return              PJ_SUCCESS on success.
+     */
+    void vidStreamModifyCodecParam(int med_idx, const VidCodecParam &param)
+                                   PJSUA2_THROW(Error);
+
+    /**
+     * Modify the audio stream's codec parameter after the codec is opened.
+     * Note that not all codec parameters can be modified during run-time.
+     * Currently, only Opus codec supports changing key codec parameters
+     * such as bitrate and bandwidth, while other codecs may only be able to
+     * modify minor settings such as VAD or PLC.
+     *
+     * @param med_idx       Media stream index, or -1 to specify default audio
+     *                      media.
+     * @param param         The new codec parameter.
+     *
+     * @return              PJ_SUCCESS on success.
+     */
+    void audStreamModifyCodecParam(int med_idx, const CodecParam &param)
+                                   PJSUA2_THROW(Error);
 
     /**
      * Get media stream info for the specified media index.
@@ -1561,7 +1825,7 @@ public:
      *
      * @return              The stream info.
      */
-    StreamInfo getStreamInfo(unsigned med_idx) const;
+    StreamInfo getStreamInfo(unsigned med_idx) const PJSUA2_THROW(Error);
     
     /**
      * Get media stream statistic for the specified media index.
@@ -1570,7 +1834,7 @@ public:
      *
      * @return              The stream statistic.
      */
-    StreamStat getStreamStat(unsigned med_idx) const;
+    StreamStat getStreamStat(unsigned med_idx) const PJSUA2_THROW(Error);
     
     /**
      * Get media transport info for the specified media index.
@@ -1579,7 +1843,8 @@ public:
      *
      * @return              The transport info.
      */
-    MediaTransportInfo getMedTransportInfo(unsigned med_idx) const;
+    MediaTransportInfo getMedTransportInfo(unsigned med_idx) const
+                                           PJSUA2_THROW(Error);
 
     /**
      * Internal function (callled by Endpoint( to process update to call
@@ -1601,7 +1866,7 @@ public:
      * Application may then query the call info to get the
      * detail call states by calling getInfo() function.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallState(OnCallStateParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1613,7 +1878,7 @@ public:
      * outgoing requests, or to answer unhandled incoming requests
      * (such as INFO) with a final response.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallTsxState(OnCallTsxStateParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1625,7 +1890,7 @@ public:
      * this callback will also be called to report ICE negotiation
      * failure.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallMediaState(OnCallMediaStateParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1637,27 +1902,40 @@ public:
      * negotiated with remote SDP, for example to apply per account/call
      * basis codecs priority or to add custom/proprietary SDP attributes.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallSdpCreated(OnCallSdpCreatedParam &prm)
     { PJ_UNUSED_ARG(prm); }
-    
+
     /**
-     * Notify application when media session is created and before it is
-     * registered to the conference bridge. Application may return different
-     * media port if it has added media processing port to the stream. This
-     * media port then will be added to the conference bridge instead.
+     * Notify application when an audio media session is about to be created
+     * (as opposed to onStreamCreated(), which is called *after* the session
+     * has been created). The application may change
+     * some stream info parameter values, i.e: jbInit, jbMinPre, jbMaxPre,
+     * jbMax, useKa, rtcpSdesByeDisabled, jbDiscardAlgo (audio),
+     * vidCodecParam.encFmt (video).
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
+     */
+    virtual void onStreamPreCreate(OnStreamPreCreateParam &prm)
+    { PJ_UNUSED_ARG(prm); }
+
+    /**
+     * Notify application when audio media session is created and before it is
+     * registered to the conference bridge. Application may return different
+     * audio media port if it has added media processing port to the stream.
+     * This media port then will be added to the conference bridge instead.
+     *
+     * @param prm       Callback parameter.
      */
     virtual void onStreamCreated(OnStreamCreatedParam &prm)
     { PJ_UNUSED_ARG(prm); }
     
     /**
-     * Notify application when media session has been unregistered from the
-     * conference bridge and about to be destroyed.
+     * Notify application when audio media session has been unregistered from
+     * the conference bridge and about to be destroyed.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onStreamDestroyed(OnStreamDestroyedParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1665,11 +1943,19 @@ public:
     /**
      * Notify application upon incoming DTMF digits.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onDtmfDigit(OnDtmfDigitParam &prm)
     { PJ_UNUSED_ARG(prm); }
-    
+
+    /**
+     * Notify application upon incoming DTMF events.
+     *
+     * @param prm       Callback parameter.
+     */
+    virtual void onDtmfEvent(OnDtmfEventParam &prm)
+    { PJ_UNUSED_ARG(prm); }
+
     /**
      * Notify application on call being transferred (i.e. REFER is received).
      * Application can decide to accept/reject transfer request by setting
@@ -1678,7 +1964,9 @@ public:
      *
      * If application decides to accept the transfer request, it must also
      * instantiate the new Call object for the transfer operation and return
-     * this new Call object to prm.newCall.
+     * this new Call object to prm.newCall. For the new Call instance,
+     * the account should use the same account as this call and the call ID
+     * must be set to PJSUA_INVALID_ID.
      * 
      * If application does not specify new Call object, library will reuse the
      * existing Call object for initiating the new call (to the transfer
@@ -1688,7 +1976,7 @@ public:
      * be careful to not destroy the Call object when receiving disconnection
      * event of the transferred call after the transfer process is completed.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallTransferRequest(OnCallTransferRequestParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1699,7 +1987,7 @@ public:
      * call transfer request, for example to decide whether to
      * terminate existing call.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallTransferStatus(OnCallTransferStatusParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1708,7 +1996,20 @@ public:
      * Notify application about incoming INVITE with Replaces header.
      * Application may reject the request by setting non-2xx code.
      *
-     * @param prm	Callback parameter.
+     * In this callback, application should create a new Call instance and
+     * return the Call object via prm.newCall. In creating the new Call
+     * instance, the account should use the same account as this call and
+     * the call ID must be set to PJSUA_INVALID_ID.
+     *
+     * If application does not specify new Call object, library will reuse the
+     * existing Call object for callbacks. In this case, any events from
+     * both calls (replaced and new) will be delivered to the same Call object,
+     * where the call ID will be switched back and forth between callbacks.
+     * Application must be careful to not destroy the Call object when
+     * receiving disconnection event of the replaced call after the transfer
+     * process is completed.
+     *
+     * @param prm       Callback parameter.
      */
     virtual void onCallReplaceRequest(OnCallReplaceRequestParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1719,13 +2020,26 @@ public:
      * request with Replaces header.
      *
      * After this callback is called, normally PJSUA-API will disconnect
-     * this call and establish a new call. To be able to control the call,
-     * e.g: hold, transfer, change media parameters, application must
-     * instantiate a new Call object for the new call using call ID
-     * specified in prm.newCallId, and return the Call object via
-     * prm.newCall.
+     * this call and establish a new call.
      *
-     * @param prm	Callback parameter.
+     * If not yet done in onCallReplaceRequest(), application can create
+     * the new Call instance and return the Call object via prm.newCall.
+     * In creating the new Call instance, the account should use the same
+     * account as this call and the call ID must be set to prm.newCallId.
+     *
+     * If the new Call instance has been setup in onCallReplaceRequest(),
+     * the prm.newCall should contain the new Call instance and application
+     * MUST not change it.
+     *
+     * If application does not specify new Call object, library will reuse the
+     * existing Call object for callbacks. In this case, any events from
+     * both calls (replaced and new) will be delivered to the same Call object,
+     * where the call ID will be switched back and forth between callbacks.
+     * Application must be careful to not destroy the Call object when
+     * receiving disconnection event of the replaced call after the transfer
+     * process is completed.
+     *
+     * @param prm       Callback parameter.
      */
     virtual void onCallReplaced(OnCallReplacedParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1734,12 +2048,12 @@ public:
      * Notify application when call has received new offer from remote
      * (i.e. re-INVITE/UPDATE with SDP is received). Application can
      * decide to accept/reject the offer by setting the code (default
-     * is 200). If the offer is accepted, application can update the
-     * call setting to be applied in the answer. When this callback is
+     * is PJSIP_SC_OK (200)). If the offer is accepted, application can update
+     * the call setting to be applied in the answer. When this callback is
      * not implemented, the default behavior is to accept the offer using
      * current call setting.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallRxOffer(OnCallRxOfferParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1747,8 +2061,8 @@ public:
     /**
      * Notify application when call has received a re-INVITE offer from
      * the peer. It allows more fine-grained control over the response to
-     * a re-INVITE. If application sets async to PJ_TRUE, it can send
-     * the reply manually using the function #Call::answer() and setting
+     * a re-INVITE. If application sets prm.isAsync to true, it can send
+     * the reply manually using the function #pj::Call::answer() and setting
      * the SDP answer. Otherwise, by default the re-INVITE will be
      * answered automatically after the callback returns.
      *
@@ -1758,11 +2072,14 @@ public:
      *
      * Remarks: If manually answering at a later timing, application may
      * need to monitor onCallTsxState() callback to check whether
-     * the re-INVITE is already answered automatically with 487 due to
-     * being cancelled.
+     * the re-INVITE is already answered automatically with
+     * PJSIP_SC_REQUEST_TERMINATED (487) due to being cancelled.
      *
      * Note: onCallRxOffer() will still be called after this callback,
-     * but only if prm.async is false and prm.code is 200. 
+     * but only if prm.isAsync is false and prm.statusCode is PJSIP_SC_OK
+     * (200).
+     *
+     * @param prm       Callback parameter.
      */
     virtual void onCallRxReinvite(OnCallRxReinviteParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1782,7 +2099,7 @@ public:
      * SDP offer using current active media session (with all enabled codecs
      * on each media type).
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallTxOffer(OnCallTxOfferParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1790,7 +2107,7 @@ public:
     /**
      * Notify application on incoming MESSAGE request.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onInstantMessage(OnInstantMessageParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1799,7 +2116,7 @@ public:
      * Notify application about the delivery status of outgoing MESSAGE
      * request.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onInstantMessageStatus(OnInstantMessageStatusParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1807,7 +2124,7 @@ public:
     /**
      * Notify application about typing indication.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onTypingIndication(OnTypingIndicationParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1826,43 +2143,43 @@ public:
      * This callback is optional,
      * the default behavior is to NOT follow the redirection response.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      *
-     * @return		Action to be performed for the target. Set this
-     *			parameter to one of the value below:
-     *			- PJSIP_REDIRECT_ACCEPT: immediately accept the
-     *			  redirection. When set, the call will immediately
-     *			  resend INVITE request to the target.
-     *			- PJSIP_REDIRECT_ACCEPT_REPLACE: immediately accept
-     *			  the redirection and replace the To header with the
-     *			  current target. When set, the call will immediately
-     *			  resend INVITE request to the target.
-     *			- PJSIP_REDIRECT_REJECT: immediately reject this
-     *			  target. The call will continue retrying with
-     *			  next target if present, or disconnect the call
-     *			  if there is no more target to try.
-     *			- PJSIP_REDIRECT_STOP: stop the whole redirection
-     *			  process and immediately disconnect the call. The
-     *			  onCallState() callback will be called with
-     *			  PJSIP_INV_STATE_DISCONNECTED state immediately
-     *			  after this callback returns.
-     *			- PJSIP_REDIRECT_PENDING: set to this value if
-     *			  no decision can be made immediately (for example
-     *			  to request confirmation from user). Application
-     *			  then MUST call processRedirect()
-     *			  to either accept or reject the redirection upon
-     *			  getting user decision.
+     * @return          Action to be performed for the target. Set this
+     *                  parameter to one of the value below:
+     *                  - PJSIP_REDIRECT_ACCEPT: immediately accept the
+     *                    redirection. When set, the call will immediately
+     *                    resend INVITE request to the target.
+     *                  - PJSIP_REDIRECT_ACCEPT_REPLACE: immediately accept
+     *                    the redirection and replace the To header with the
+     *                    current target. When set, the call will immediately
+     *                    resend INVITE request to the target.
+     *                  - PJSIP_REDIRECT_REJECT: immediately reject this
+     *                    target. The call will continue retrying with
+     *                    next target if present, or disconnect the call
+     *                    if there is no more target to try.
+     *                  - PJSIP_REDIRECT_STOP: stop the whole redirection
+     *                    process and immediately disconnect the call. The
+     *                    onCallState() callback will be called with
+     *                    PJSIP_INV_STATE_DISCONNECTED state immediately
+     *                    after this callback returns.
+     *                  - PJSIP_REDIRECT_PENDING: set to this value if
+     *                    no decision can be made immediately (for example
+     *                    to request confirmation from user). Application
+     *                    then MUST call processRedirect()
+     *                    to either accept or reject the redirection upon
+     *                    getting user decision.
      */
     virtual pjsip_redirect_op onCallRedirected(OnCallRedirectedParam &prm)
     {
-	PJ_UNUSED_ARG(prm);
+        PJ_UNUSED_ARG(prm);
         return PJSIP_REDIRECT_STOP;
     }
     
     /**
      * This callback is called when media transport state is changed.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallMediaTransportState(OnCallMediaTransportStateParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1875,7 +2192,7 @@ public:
      * callback. If application needs to perform more complex tasks to
      * handle the event, it should post the task to another thread.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void onCallMediaEvent(OnCallMediaEventParam &prm)
     { PJ_UNUSED_ARG(prm); }
@@ -1890,7 +2207,7 @@ public:
      * \a mediaTp argument of this callback. The callback may change it
      * with the instance of media transport to be used by the call.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void
     onCreateMediaTransport(OnCreateMediaTransportParam &prm)
@@ -1909,7 +2226,7 @@ public:
      * \a pjmedia_srtp_setting.close_member_tp and can only modify
      * the field \a pjmedia_srtp_setting.use for initial INVITE.
      *
-     * @param prm	Callback parameter.
+     * @param prm       Callback parameter.
      */
     virtual void
     onCreateMediaTransportSrtp(OnCreateMediaTransportSrtpParam &prm)
@@ -1919,11 +2236,11 @@ private:
     friend class Endpoint;
 
     Account             &acc;
-    pjsua_call_id 	 id;
+    pjsua_call_id        id;
     Token                userData;
     std::vector<Media *> medias;
-    pj_pool_t		*sdp_pool;
-    Call		*child;	    /* New outgoing call in call transfer.  */
+    pj_pool_t           *sdp_pool;
+    Call                *child;     /* New outgoing call in call transfer.  */
 };
 
 /**
@@ -1932,5 +2249,5 @@ private:
 
 } // namespace pj
 
-#endif	/* __PJSUA2_CALL_HPP__ */
+#endif  /* __PJSUA2_CALL_HPP__ */
 

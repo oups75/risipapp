@@ -72,3 +72,5 @@ Thumbs.db
 *.exe
 
 build/
+build-android-arm64/
+build-android/

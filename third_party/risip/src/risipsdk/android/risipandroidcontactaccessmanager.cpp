@@ -25,10 +25,8 @@
 #include <QDebug>
 
 #ifdef Q_OS_ANDROID
-#include <QAndroidJniObject>
-#include <QAndroidJniEnvironment>
-#include <QtAndroidExtras>
-#include <QtAndroid>
+#include <QJniObject>
+#include <QJniEnvironment>
 #endif
 
 namespace risip {

@@ -21,7 +21,8 @@ set(RISIPSDK_SOURCES
     risipphonenumber.cpp models/risipabstractbuddymodel.cpp
     models/risipcallhistorymodel.cpp models/risipphonecontactsmodel.cpp
     models/risipcountryratesmodel.cpp models/risipphonenumbersmodel.cpp
- models/risipaccountlistmodel.cpp
+    models/risipaccountlistmodel.cpp
+    ittsprovider.cpp isttprovider.cpp
 )
 
 if(ANDROID)
@@ -62,7 +63,12 @@ set(RISIPSDK_HEADERS
 
 )
 
-qt_add_library(risipsdk STATIC ${RISIPSDK_SOURCES} ${RISIPSDK_HEADERS})
+qt_wrap_cpp(RISIPSDK_IFACE_MOC
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/ittsprovider.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/headers/isttprovider.h
+    TARGET risipsdk
+)
+qt_add_library(risipsdk STATIC ${RISIPSDK_SOURCES} ${RISIPSDK_HEADERS} ${RISIPSDK_IFACE_MOC})
 set_target_properties(risipsdk PROPERTIES AUTOMOC ON)
 
 # Declare the QML module — embeds qmldir as resource, enables QML_ELEMENT macros.
@@ -78,8 +84,9 @@ target_sources(risipsdk PRIVATE
     ${RISIP_SOURCE_DIR}/risipconfigs.qrc
 )
 
-target_compile_definitions(risipsdk PRIVATE
-    RISIP_SDK PJ_IS_LITTLE_ENDIAN=1 PJ_IS_BIG_ENDIAN=0 PJ_AUTOCONF QT_DEPRECATED_WARNINGS
+target_compile_definitions(risipsdk
+    PRIVATE  RISIP_SDK QT_DEPRECATED_WARNINGS
+    PUBLIC   PJ_IS_LITTLE_ENDIAN=1 PJ_IS_BIG_ENDIAN=0 PJ_AUTOCONF
 )
 
 target_include_directories(risipsdk
@@ -100,23 +107,27 @@ target_link_libraries(risipsdk
         ${RISIP_PLATFORM_LINK_FLAGS}
 )
 
+# PJSIP 2.14 uses PJSUA2_THROW macro — C++17 safe, no override needed
+
 enable_testing()
-qt_add_executable(test_tts_provider test_tts_provider.cpp)
+# Use add_executable (not qt_add_executable) so Qt's Android APK machinery
+# is not triggered for host-only test binaries.
+add_executable(test_tts_provider test_tts_provider.cpp)
 target_link_libraries(test_tts_provider PRIVATE Qt6::Test risipsdk)
 add_test(NAME TtsProvider COMMAND test_tts_provider)
 
-qt_add_executable(test_stt_provider test_stt_provider.cpp)
+add_executable(test_stt_provider test_stt_provider.cpp)
 target_link_libraries(test_stt_provider PRIVATE Qt6::Test risipsdk)
 add_test(NAME SttProvider COMMAND test_stt_provider)
 
 # SIP integration tests — require env vars SIP_USER / SIP_PASS
 # Run sequentially (PJSIP singleton): ctest -j1 --timeout 60
-qt_add_executable(test_sip_connection test_sip_connection.cpp)
+add_executable(test_sip_connection test_sip_connection.cpp)
 target_link_libraries(test_sip_connection PRIVATE Qt6::Test risipsdk)
 add_test(NAME SipConnection COMMAND test_sip_connection)
 set_tests_properties(SipConnection PROPERTIES TIMEOUT 30)
 
-qt_add_executable(test_sip_call test_sip_call.cpp)
+add_executable(test_sip_call test_sip_call.cpp)
 target_link_libraries(test_sip_call PRIVATE Qt6::Test risipsdk)
 add_test(NAME SipCall COMMAND test_sip_call)
 set_tests_properties(SipCall PROPERTIES TIMEOUT 60)

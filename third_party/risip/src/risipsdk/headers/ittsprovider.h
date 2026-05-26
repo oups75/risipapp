@@ -11,7 +11,7 @@ class RISIP_VOIPSDK_EXPORT ITtsProvider : public QObject
     Q_OBJECT
 public:
     explicit ITtsProvider(QObject *parent = nullptr) : QObject(parent) {}
-    virtual ~ITtsProvider() = default;
+    virtual ~ITtsProvider();
 
     virtual void speak(const QString &text) = 0;
     virtual void stop() = 0;

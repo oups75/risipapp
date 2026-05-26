@@ -11,4 +11,8 @@ find_package(Qt6 REQUIRED COMPONENTS Gui Core Network Qml Quick QuickControls2 T
 qt_standard_project_setup()
 
 add_subdirectory(src/risipsdk)
-add_subdirectory(src/app)
+# src/app (sipphone demo) is skipped when this SDK is used as a sub-project
+# so that the parent's own executable (RisipApp) is the only app target.
+if(CMAKE_PROJECT_NAME STREQUAL "RisipVoipSDK")
+    add_subdirectory(src/app)
+endif()

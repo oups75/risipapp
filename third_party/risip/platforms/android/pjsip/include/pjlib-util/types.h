@@ -1,4 +1,3 @@
-/* $Id: types.h 3553 2011-05-05 06:14:19Z nanang $ */
 /* 
  * Copyright (C) 2008-2011 Teluu Inc. (http://www.teluu.com)
  * Copyright (C) 2003-2008 Benny Prijono <benny@prijono.org>
@@ -91,5 +90,5 @@ PJ_END_DECL
  * \n
  */
 
-#endif	/* __PJLIB_UTIL_TYPES_H__ */
+#endif  /* __PJLIB_UTIL_TYPES_H__ */
 

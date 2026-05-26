@@ -234,14 +234,11 @@ int RisipEndpoint::start()
     Endpoint::instance().codecSetPriority("speex/16000", 0);
     Endpoint::instance().codecSetPriority("speex/8000", 0);
     Endpoint::instance().codecSetPriority("speex/32000", 0);
-    CodecInfoVector codecs = Endpoint::instance().codecEnum();
-
-    CodecInfo *codecInfo;
-    for(int i=0; i<codecs.size(); ++i) {
-        codecInfo = codecs.at(i);
-        qDebug()<<"CODEC INFO: " << QString::fromStdString(codecInfo->codecId)
-                << QString::fromStdString(codecInfo->desc)
-                << codecInfo->priority;
+    CodecInfoVector2 codecs = Endpoint::instance().codecEnum2();
+    for (const CodecInfo &codecInfo : codecs) {
+        qDebug() << "CODEC INFO: " << QString::fromStdString(codecInfo.codecId)
+                 << QString::fromStdString(codecInfo.desc)
+                 << codecInfo.priority;
     }
 
     emit statusChanged(status());

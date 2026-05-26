@@ -155,16 +155,7 @@ QString RisipAccount::statusText() const
  */
 QQmlListProperty<RisipBuddy> RisipAccount::buddies()
 {
-    if(m_data->pjsipAccount) {
-        BuddyVector buddies = m_data->pjsipAccount->enumBuddies();
-        RisipBuddy *buddy;
-        for(int i=0; i<m_data->allBuddies.count(); ++i) {
-            buddy = new RisipBuddy(this);
-            buddy->setAccount(this);
-            buddy->setPjsipBuddy(static_cast<PjsipBuddy *>(buddies[i]));
-            m_data->allBuddies.append(buddy);
-        }
-    }
+    // allBuddies is populated by addBuddy(); nothing to sync here.
 
     return QQmlListProperty<RisipBuddy>(this, &m_data->allBuddies,
                                        &RisipAccount::append_buddy,
@@ -250,18 +241,15 @@ void RisipAccount::setIncomingPjsipCall(PjsipCall *call)
  */
 RisipBuddy *RisipAccount::findBuddy(const QString &uri)
 {
-    if(!uri.isEmpty()) {
-        try {
-            PjsipBuddy *pjsipBuddy = static_cast<PjsipBuddy *>(m_data->pjsipAccount->findBuddy(uri.toStdString()));
-            if(pjsipBuddy) {
-                return pjsipBuddy->risipInterface();
-            }
-        } catch (Error &err) {
-            setError(err);
+    // findBuddy() / findBuddy2() deprecated/removed in PJSIP 2.14 (ticket #2232).
+    // Search the SDK-level buddy list instead.
+    if (!uri.isEmpty()) {
+        for (RisipBuddy *buddy : m_data->allBuddies) {
+            if (buddy && buddy->uri() == uri)
+                return buddy;
         }
     }
-
-    return NULL;
+    return nullptr;
 }
 
 /**
